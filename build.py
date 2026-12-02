@@ -58,7 +58,9 @@ SECTIONS = {
 }
 SECTION_BY_MEDIA = {('emmaus', 'editor'): '기획위원 Pick', ('cbooknews', 'editor'): '편집자추천도서', ('goscon', 'editor'): '에디터가 고른 책',
                     ('goscon', 'new'): '새 책 소개', ('kmib', 'pick'): '올해 최고의 책', ('kmib', 'curation'): '놓치기 아까운 책',
-                    ('ct100', 'classic'): '20세기 기독교 책 100권', ('churchtimes', 'classic'): '최고의 기독교 서적 100선'}
+                    ('ct100', 'classic'): '20세기 기독교 책 100권', ('churchtimes', 'classic'): '최고의 기독교 서적 100선',
+                    ('gisang', 'review'): '책마당', ('catholic', 'new'): '새 책', ('catholic', 'review'): '출판 기사',
+                    ('kcpa', 'pick'): '대상', ('kcpa', 'year'): '최우수상', ('kcpa', 'curation'): '우수상'}
 GROUPS = [('pick', '대표 추천'), ('review', '서평·에세이'), ('new', '신간 소개'), ('house', 'C.C'), ('related', '함께 읽기')]
 SEASON_ORDER = {'봄': 1, '여름': 2, '가을': 3, '겨울': 4}
 

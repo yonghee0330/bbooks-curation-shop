@@ -804,7 +804,188 @@ def goscon_old(since):
 
 
 GOSCON_OLD_RANGE = (26581, 27330)
-COLLECTORS = {'goscon_old': goscon_old, 'emmaus': emmaus, 'teum': teum, 'goscon': goscon, 'goscon_reviews': goscon_reviews, 'newsnjoy': newsnjoy, 'cbooknews': cbooknews}
+# ───────────────────────── 기독교사상 책마당 ─────────────────────────
+
+def parse_gisang_biblio(s):
+    """'미트리 라헵, 정병준 옮김, 『기독교 시온주의와 팔레스타인: 부제』(동연, 2026)' → (제목, 부제, 저자, 역자, 출판사)"""
+    m = re.search(r'^(.*?)[,，]?\s*[『「]([^』」]+)[』」]\s*\(([^,)]+)', s.strip())
+    if not m:
+        return None
+    pre = [x.strip() for x in re.split(r'[,，]', m.group(1)) if x.strip()]
+    trans = ', '.join(re.sub(r'\s*(공?옮김|역)$', '', x) for x in pre if re.search(r'(옮김|역)$', x))
+    author = ', '.join(re.sub(r'\s*(지음|엮음|편|저)$', '', x) for x in pre if not re.search(r'(옮김|역)$', x))
+    full = m.group(2).strip()
+    title, _, sub = full.partition(':')
+    return title.strip(), sub.strip(), author, trans, m.group(3).strip()
+
+
+def parse_gisang_books(s):
+    """책마당 서지 → [(제목, 부제, 저자, 역자, 출판사), ...]. 두 형식:
+    새: '저자, 역자 옮김, 『제목: 부제』(출판사, 2026)'   옛(~2022): '『제목: 부제』, 저자, 역자 옮김, 출판사, 2021.' (한 줄에 두 권도)"""
+    s = s.strip()
+    one = parse_gisang_biblio(s)
+    if one and s.find('『') > 0:
+        return [one]
+    out = []
+    for m in re.finditer(r'[『「]([^』」]+)[』」]([^『「]*)', s):
+        full, rest = m.group(1).strip(), m.group(2)
+        parts = [x.strip(' .') for x in re.split(r'[,，]', rest) if x.strip(' .')]
+        parts = [x for x in parts if not re.fullmatch(r'\d{4}', x)]
+        pub = parts.pop() if parts and not re.search(r'(옮김|번역|엮음|지음|편저|해설|주해|외)$', parts[-1]) else ''
+        trans = ', '.join(re.sub(r'\s*(공?옮김|번역( 및 주해)?)$', '', x) for x in parts if re.search(r'(옮김|번역|주해)$', x))
+        author = ', '.join(re.sub(r'\s*(지음|엮음|편저|편|저)$', '', x) for x in parts if not re.search(r'(옮김|번역|주해|해설|감수)$', x))
+        title, _, sub = full.partition(':')
+        out.append((title.strip(), sub.strip(), author, trans, pub))
+    if not out and one:
+        out = [one]
+    if len(out) == 1 and not out[0][2] and s.find('『') > 0:  # '저자, 역자 옮김, 『제목』' (괄호 출판사 없음)
+        pre = [x.strip() for x in re.split(r'[,，]', s[:s.find('『')]) if x.strip()]
+        t0 = out[0]
+        out = [(t0[0], t0[1], ', '.join(x for x in pre if not x.endswith('옮김')),
+                ', '.join(re.sub(r'\s*옮김$', '', x) for x in pre if x.endswith('옮김')), t0[4])]
+    if not out:  # '저자, 역자 옮김, 『제목: 부제』' (출판사 없음)
+        m = re.search(r'^(.*?)[,，]?\s*[『「]([^』」]+)[』」]', s)
+        if m:
+            title, _, sub = m.group(2).partition(':')
+            out = [(title.strip(), sub.strip(), m.group(1).split(',')[0].strip(), '', '')]
+    return out
+
+
+def gisang(since):
+    base = 'https://www.clsk.org/bbs/board.php?bo_table=gisang_book'
+    st = state('gisang')
+    done = set(st.get('done', []))
+    page, stop, new = 1, False, 0
+    while not stop and page < 80:
+        t = get(f'{base}&page={page}', gap=3)
+        if not t:
+            break
+        rows = []
+        for blk in re.split(r'<td class="td_num">', t)[1:]:  # 한 줄 = 서평 하나. 지난 호는 유료(본문 링크 없음)라 목록 정보로 받는다
+            wm_id = re.search(r'wr_id=(\d+)', blk)
+            sj = re.search(r'(?s)<span class="gisang_subject">(.*?)</span>', blk)
+            bb = re.search(r'(?s)gisang_list_wr_5">(.*?)</span>', blk)
+            wd = re.search(r'(?s)gisang_writer_day">(.*?)</span>', blk)
+            ex = re.search(r'(?s)<span class="gisang_content">(.*?)</span>', blk)
+            if wm_id and sj and bb and wd:
+                rows.append((wm_id.group(1), sj.group(1), bb.group(1), wd.group(1), text_of(ex.group(1)) if ex else '', '유료회원만' in blk))
+        if not rows:
+            break
+        for wid, subj, bib, wd, excerpt, paid in rows:
+            wm = re.match(r'\s*(.*?)\s*\|\s*(\d{4})년\s*(\d{1,2})월', html.unescape(wd))
+            if not wm:
+                continue
+            by, y, mo = wm.group(1).strip(), int(wm.group(2)), int(wm.group(3))
+            iid = f'{y}-{mo:02d}'
+            if iid < since[:7]:
+                stop = True
+                continue
+            if int(wid) in done:
+                continue
+            subj, bib = text_of(subj), text_of(bib)
+            books = parse_gisang_books(bib)
+            if not books:
+                log(f'  ? 기독교사상 {wid} 서지 못 찾음: {subj} / {bib}')
+                done.add(int(wid))
+                continue
+            body = ''
+            if not paid:
+                a = get(f'{base}&wr_id={wid}', gap=3) or ''
+                body_m = re.search(r'(?s)<span class="gisang_contents">(.*?)</span>\s*</p>', a)
+                body = text_of(body_m.group(1)) if body_m else ''
+            body = body or excerpt
+            issue = load_issue('gisang', iid) or {'media': 'gisang', 'id': iid, 'items': []}
+            issue.update({'no': f'{y}년 {mo}월호', 'title': f'기독교사상 {y}년 {mo}월호 책마당', 'date': f'{iid}-01',
+                          'column': '책마당', 'url': f'{base}&main_visual_page=gisang'})
+            for title, sub, author, trans, pub in books:
+                key = item_key(title, pub)
+                save_raw('gisang', iid, key, f'{subj}\n{bib}\n서평: {by}' + (' (지난 호 서평은 유료 — 목록의 첫 대목만)' if paid else '') + f'\n\n{body[:8000]}')
+                item = {'key': key, 'title': title, 'author': author, 'translator': trans, 'publisher': pub,
+                        'section': 'review', 'by': [by] if by else [], 'headline': subj, 'date': f'{iid}-01',
+                        'url': f'{base}&wr_id={wid}', 'summary': ''}
+                if sub:
+                    item['subtitle'] = sub
+                if not any(x['key'] == key for x in issue['items']):
+                    issue['items'].append(item)
+            save_issue(issue)
+            done.add(int(wid))
+            new += 1
+            log(f'  + 기독교사상 {iid} ' + ' / '.join(f'《{b[0]}》 {b[4]}' for b in books) + f' — {by}')
+        page += 1
+        st['done'] = sorted(done)
+        save_state('gisang', st)
+    log(f'■ 기독교사상: 새 서평 {new}개')
+
+
+# ───────────────────────── 가톨릭신문 출판 ─────────────────────────
+
+def parse_slash_biblio(s):
+    """'존 J. 콜린스 지음/전봉순 수녀 옮김/328쪽/2만5000원/성서와함께' → (저자, 역자, 쪽, 출판사)"""
+    parts = [x.strip() for x in re.split(r'\s*/\s*', s or '') if x.strip()]
+    author = ', '.join(re.sub(r'\s*(지음|엮음|씀|글|편저|편|저)$', '', x) for x in parts if re.search(r'(지음|엮음|씀|글|편저|편)$', x))
+    trans = ', '.join(re.sub(r'\s*(옮김|번역|역)$', '', x) for x in parts if re.search(r'(옮김|번역)$', x))
+    pages = next((int(re.sub(r'\D', '', x)) for x in parts if re.match(r'^\d[\d,]*\s*쪽$', x)), None)
+    rest = [x for x in parts if not re.search(r'(지음|엮음|씀|글|편저|편|옮김|번역|그림|감수)$', x)
+            and not re.match(r'^[\d,.]+\s*쪽$', x) and not re.match(r'^[\d,.만천]+\s*원$', x) and not re.match(r'^[\d,.]+$', x)]
+    return author, trans, pages, (rest[-1] if rest else '')
+
+
+def catholic(since):
+    since = max(since, MEDIA.get('catholic', {}).get('since', since))
+    st = state('catholic')
+    done = set(st.get('done', []))
+    page, stop, new = 1, False, 0
+    while not stop and page < 120:
+        t = get(f'https://www.catholictimes.org/list/12?page={page}', gap=3)
+        if not t:
+            break
+        boxes = re.split(r'<div class="thum_box">', t)[1:]
+        seen = 0
+        for bx in boxes:
+            hm = re.search(r'<h3><a href="/article/(\d+)">(.*?)</a></h3>', bx, re.S)
+            dm = re.search(r'gisa_date">\s*발행일\s*(\d{4}-\d\d-\d\d)', bx)
+            if not hm or not dm:
+                continue
+            seen += 1
+            aid, head, d = hm.group(1), text_of(hm.group(2)), dm.group(1)
+            if d < since:
+                stop = True
+                continue
+            if aid in done or '「' not in head or '[이달의 잡지]' in head:
+                continue
+            a = get(f'https://www.catholictimes.org/article/{aid}', gap=3) or ''
+            sub = text_of((re.search(r'(?s)<div class="sub_tit">\s*<pre>(.*?)</pre>', a) or [None, ''])[1])
+            body = html.unescape((re.search(r'class="siteViewContent" type="hidden" value="([^"]*)"', a) or [None, ''])[1])
+            title = re.search(r'「([^」]+)」', head).group(1).strip()
+            author, trans, pages, pub = parse_slash_biblio(sub)
+            done.add(aid)
+            if not pub:
+                log(f'  ? 가톨릭신문 {aid} 서지 못 찾음: {head} / {sub}')
+                continue
+            iid = d[:7]
+            key = item_key(title, pub)
+            save_raw('catholic', iid, key, f'{head}\n{sub}\n\n{body[:6000]}')
+            issue = load_issue('catholic', iid) or {'media': 'catholic', 'id': iid, 'no': '', 'items': []}
+            issue.update({'title': f'가톨릭신문 {int(iid[:4])}년 {int(iid[5:])}월 새 책·출판', 'date': max(issue.get('date', ''), d),
+                          'column': '출판', 'url': 'https://www.catholictimes.org/list/12'})
+            item = {'key': key, 'title': title, 'author': author, 'translator': trans, 'publisher': pub, 'pages': pages,
+                    'section': 'new' if head.startswith('[새 책]') else 'review', 'by': [], 'headline': head,
+                    'date': d, 'url': f'https://www.catholictimes.org/article/{aid}', 'summary': ''}
+            if not any(x['key'] == key for x in issue['items']):
+                issue['items'].append(item)
+            save_issue(issue)
+            new += 1
+            log(f'  + 가톨릭신문 {d} 《{title}》 {pub}')
+        if not seen:
+            break
+        page += 1
+        st['done'] = sorted(done)
+        save_state('catholic', st)
+    log(f'■ 가톨릭신문: 새 글 {new}개')
+
+
+COLLECTORS = {'goscon_old': goscon_old, 'emmaus': emmaus, 'teum': teum, 'goscon': goscon, 'goscon_reviews': goscon_reviews, 'newsnjoy': newsnjoy, 'cbooknews': cbooknews,
+              'gisang': gisang, 'catholic': catholic}
 
 
 def main():

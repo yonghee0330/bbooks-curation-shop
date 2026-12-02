@@ -162,5 +162,48 @@
   "home": "https://www.churchtimes.co.uk/",
   "subscribe": "https://www.churchtimes.co.uk/articles/2014/10-october/features/features/100-best-christian-books-top-10",
   "color": "#6b2f4a"
+ },
+ "gisang": {
+  "order": 5.5,
+  "name": "기독교사상",
+  "full": "월간 기독교사상 [책마당]",
+  "en": "CHRISTIAN THOUGHT",
+  "kind": "월간지 서평",
+  "cadence": "매달 2~3편",
+  "unit": "호",
+  "about": "대한기독교서회가 1957년부터 펴내는 월간지 「기독교사상」의 서평 코너. 신학자·목회자·연구자가 이름을 걸고 쓴 비평 서평을 매달 싣는다.",
+  "home": "https://www.clsk.org/bbs/board.php?bo_table=gisang_book",
+  "subscribe": "https://www.clsk.org/",
+  "color": "#4a6b2f",
+  "group": "regular"
+ },
+ "catholic": {
+  "order": 5.8,
+  "name": "가톨릭신문",
+  "full": "가톨릭신문 [새 책·출판]",
+  "en": "CATHOLIC TIMES",
+  "kind": "주간 신문",
+  "cadence": "매주 3~5권",
+  "unit": "월",
+  "about": "1927년 창간한 주간 가톨릭신문의 출판면. 매주 [새 책]으로 신앙서와 교양서를 짧게 소개하고, 주목할 책은 따로 기사로 다룬다.",
+  "home": "https://www.catholictimes.org/list/12",
+  "subscribe": "https://www.catholictimes.org/",
+  "color": "#2c5c8f",
+  "group": "regular",
+  "since": "2026-01-01"
+ },
+ "kcpa": {
+  "order": 6.5,
+  "name": "기독교출판문화상",
+  "full": "한국기독교출판문화상",
+  "en": "KOREA CHRISTIAN PUBLISHING AWARDS",
+  "kind": "협회 연례 시상",
+  "cadence": "매년 2월",
+  "unit": "년",
+  "about": "한국기독교출판협회가 해마다 회원 출판사의 책을 외부 심사위원과 분과위원회 심사로 골라 시상하는 기독교 출판문화상. 대상·최우수상·우수상을 목회·신학·신앙일반·어린이·청소년 부문별로 국내서와 번역서로 나눠 준다.",
+  "home": "https://www.kcpa.or.kr/",
+  "subscribe": "https://www.kcpa.or.kr/",
+  "color": "#7a5c1e",
+  "group": "special"
  }
 }
