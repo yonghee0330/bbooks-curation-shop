@@ -298,7 +298,7 @@ def page(title, body, depth, desc='', active='', og_image=None, page_id='', noin
     pretendard = '' if SHARE else '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">'
     cfg = {'apiUrl': SITE['apiUrl'], 'pricing': SITE['pricing'], 'pickup': SITE['store']['pickup'], 'eta': SITE['store']['eta'],
            'root': up, 'idx': 'index.html' if SHARE else '', 'brand': SITE.get('brand', ''),
-           'providers': SITE.get('loginProviders', ['google']), 'supabase': SITE.get('supabase') if (SITE.get('supabase') or {}).get('url') and not SHARE else {}}
+           'providers': SITE.get('loginProviders', ['google']), 'reviewTags': SITE.get('reviewTags', []), 'supabase': SITE.get('supabase') if (SITE.get('supabase') or {}).get('url') and not SHARE else {}}
     sbjs = '<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>' if cfg['supabase'] else ''
     return f'''<!doctype html>
 <html lang="ko">
@@ -337,6 +337,7 @@ def page(title, body, depth, desc='', active='', og_image=None, page_id='', noin
 <script>window.SHOP={json.dumps(cfg, ensure_ascii=False)};</script>
 {sbjs}
 <script src="{up}assets/member.js?v={VER}"></script>
+<script src="{up}assets/reviews.js?v={VER}"></script>
 <script src="{up}assets/app.js?v={VER}"></script>
 </body>
 </html>
@@ -490,6 +491,11 @@ def build_home(c):
       <div class="row"><a class="btn primary" href="x/">조건으로 찾아보기</a><a class="btn ghost" href="t/{cur}/">{month_label(cur) if cur else ''}에 고른 책 →</a></div>
     </div>
   </div>
+</section>
+
+<section class="wrap block" id="recent-reviews" hidden>
+  <div class="sec-head"><h2>새 독자 리뷰</h2><p>C.books 독자들이 남긴 한 줄평과 리뷰</p><a class="more" href="guide/reviews/">리뷰 안내 →</a></div>
+  <div class="rv-grid"></div>
 </section>
 
 <section class="wrap block">
@@ -742,6 +748,13 @@ def build_books(c):
   <div class="recs">{recs_html}</div>
 </section>
 
+<section class="wrap block narrow" id="reviews" data-isbn="{e(b['isbn13'])}">
+  <div class="sec-head"><h2>독자 리뷰</h2><p id="rv-sum" class="rv-sum">불러오는 중…</p></div>
+  <div id="rv-act" class="rv-act"></div>
+  <div id="rv-form-wrap"></div>
+  <div id="rv-list" class="rv-list"></div>
+</section>
+
 <section class="wrap block narrow">
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="intro">책소개</button>
@@ -915,6 +928,8 @@ def build_member():
     </div>
     <h2>주문 내역</h2>
     <div id="me-orders" class="orders"><p class="muted">불러오는 중…</p></div>
+    <h2>내 리뷰</h2>
+    <ul id="me-reviews" class="ledger rv-mylist"><li class="muted">불러오는 중…</li></ul>
     <h2>적립금 내역</h2>
     <ul id="me-ledger" class="ledger"></ul>
     <h2>배송지</h2>
@@ -951,8 +966,39 @@ def build_member():
     <p class="row"><select id="adm-filter"><option value="open">진행 중</option><option value="">전체</option><option value="requested">주문 접수</option><option value="stocked">입고 완료</option><option value="payment_requested">결제 안내</option><option value="paid">결제 완료</option><option value="shipped">발송</option><option value="ready_pickup">픽업 대기</option><option value="completed">수령 완료</option><option value="cancelled">취소</option></select> <span id="adm-count" class="muted"></span></p>
     <div id="adm-list" class="orders"></div>
   </div>
+</section>
+<section class="wrap block" id="adm-reviews" hidden>
+  <div class="sec-head"><h2>리뷰 검수</h2><p>처음 쓰는 사람의 리뷰는 여기서 공개해야 보여요. 숨김·반려 메모는 작성자에게 보여요</p></div>
+  <p class="row"><select id="adm-rv-filter"><option value="pending">검수 대기</option><option value="reported">신고된 리뷰</option><option value="published">공개</option><option value="hidden">숨김</option><option value="rejected">반려</option></select> <span id="adm-rv-count" class="muted"></span></p>
+  <div id="adm-rv-list" class="orders"></div>
 </section>'''
     write('admin/index.html', page(f'주문 관리 — {B}', admin, 1, page_id='admin', noindex=True))
+
+    tags = ''.join(f'<span class="rv-tag">{e(t)}</span>' for t in SITE.get('reviewTags', []))
+    guide = f'''
+<article class="wrap block narrow legal">
+  <h1>{B} 리뷰 안내</h1>
+  <p>{B}는 크리스천이 읽으면 좋을 책을 고르고, 그 책에 관한 리뷰를 한곳에 모읍니다. 매체의 서평 옆에 독자의 리뷰가 함께 놓입니다.</p>
+  <h2>어떻게 쓰나요</h2>
+  <ul><li>책 페이지의 <b>독자 리뷰</b>에서 씁니다. 카카오·구글 로그인 후 가입을 마친 회원이면 누구나 쓸 수 있어요.</li>
+  <li><b>한 줄평</b>(140자)만 남겨도 되고, 원하면 <b>긴 리뷰</b>도 함께 쓸 수 있어요.</li>
+  <li>별점 대신 <b>이런 분께 권해요</b>를 3개까지 고릅니다. 이 책이 누구에게 닿으면 좋을지가 다음 독자에게 가장 쓸모 있는 정보이기 때문이에요.<br>{tags}</li>
+  <li>리뷰에는 실명이 아니라 직접 정한 <b>필명</b>이 보입니다.</li></ul>
+  <h2>언제 공개되나요</h2>
+  <p>처음 쓰는 리뷰는 운영자가 확인한 뒤 공개해요. 공개된 리뷰가 3편이 되면 그다음부터는 바로 공개돼요. 책 한 권에 한 사람이 한 편을 쓰고, 언제든 고치거나 지울 수 있어요.</p>
+  <h2>책을 받고 쓴 리뷰</h2>
+  <p>출판사나 저자에게 책을 받았다면 꼭 <b>"출판사나 저자에게 이 책을 받았어요"</b>에 체크해 주세요. 리뷰에 "책을 받고 쓴 리뷰"로 표시돼요. 출판사 직원이나 저자 본인이 쓰는 리뷰도 그 사실을 본문에 밝혀 주세요.</p>
+  <h2>공개하지 않는 글</h2>
+  <ul><li>광고나 홍보만을 위한 글, 다른 사람이나 단체를 비방하는 글</li>
+  <li>다른 곳의 글을 그대로 옮긴 글 (자기 블로그 글이라면 출처를 밝혀 주세요)</li>
+  <li>책과 관계없는 글, 개인정보가 담긴 글</li></ul>
+  <p>독자 누구나 리뷰의 <b>신고</b> 버튼으로 알려 줄 수 있어요. 운영자가 확인해 숨기거나 작성자에게 고쳐 달라고 요청해요.</p>
+  <h2>리뷰의 권리</h2>
+  <p>리뷰의 저작권은 쓴 분에게 있습니다. {B}는 쓴 분의 필명과 함께 이 사이트, 뉴스레터, 비북스 매장의 리뷰 카드에 리뷰를 소개할 수 있어요. 탈퇴하면 쓴 리뷰도 함께 지워집니다.</p>
+  <h2>출판사와 협찬</h2>
+  <p>출판사는 돈을 내고 리뷰를 쓰게 하거나 리뷰의 순서를 바꿀 수 없습니다. 협찬을 받은 콘텐츠는 언제나 "협찬"으로 따로 표시합니다.</p>
+</article>'''
+    write('guide/reviews/index.html', page(f'리뷰 안내 — {B}', guide, 2, page_id='guide'))
 
     def biz_line():
         return ' · '.join(e(f'{k} {v}') for k, v in [('상호', biz.get('name')), ('대표', biz.get('owner')), ('사업자등록번호', biz.get('bizNo')),

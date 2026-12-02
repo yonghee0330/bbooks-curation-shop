@@ -83,7 +83,9 @@
       return { member: S.member, profile: S.profile, points: S.points, addresses: S.addresses, benefits: mb, pricing: pr, user: S.user };
     },
     placeOrder: function (payload) { return rpc('place_order', { p: payload }); },
-    loginUrl: function () { return ROOT + 'login/' + IDX + '?next=' + encodeURIComponent(location.pathname); }
+    loginUrl: function () { return ROOT + 'login/' + IDX + '?next=' + encodeURIComponent(location.pathname); },
+    rpc: rpc,                                   // reviews.js 가 사용
+    state: function () { return S; }
   };
 
   // ───────── 로그인 ─────────

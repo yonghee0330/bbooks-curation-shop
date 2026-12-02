@@ -424,3 +424,52 @@ code { font-size: .9em; background: rgba(0,0,0,.08); padding: 1px 5px; border-ra
 .cover.xs.nocover, .strip .nocover, .rec-book .nocover, .mate .nocover { padding: 3px; font-size: 8px; line-height: 1.3; overflow: hidden; }
 .tl-cell .strip .nocover { padding: 2px; font-size: 6.5px; line-height: 1.25; }
 .cover.sm.nocover { padding: 5px; font-size: 10px; line-height: 1.3; overflow: hidden; }
+
+/* ── 독자 리뷰 ─────────────────────────────────────────── */
+.rv-sum { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rv-tag { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-ink); white-space: nowrap; }
+.rv-tag small { color: var(--muted); }
+.rv-tags { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.rv-act { margin: 4px 0 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.rv-mine { width: 100%; border: 1px dashed var(--line-2); border-radius: var(--r); padding: 10px 14px; background: var(--paper); }
+.rv-mine .rv-one { margin: 8px 0 0; }
+.rv-list, .rv-grid { display: grid; gap: 12px; }
+.rv-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.rv { display: grid; grid-template-columns: auto 1fr; gap: 14px; border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: var(--r); padding: 14px 18px; background: var(--bg); }
+.rv-list .rv { grid-template-columns: 1fr; }
+.rv-main { min-width: 0; }
+.rv-one { margin: 0; font-family: var(--serif); font-size: 16.5px; line-height: 1.7; color: var(--ink); }
+.rv-one::before { content: '“'; color: var(--accent); margin-right: 2px; }
+.rv-one::after { content: '”'; color: var(--accent); margin-left: 2px; }
+.rv-for { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.rv-for small { color: var(--muted); font-size: 12px; }
+.rv-long { margin-top: 8px; }
+.rv-long summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2); }
+.rv-long .prose p { font-family: var(--serif); font-size: 15px; line-height: 1.8; }
+.rv footer { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin-top: 10px; font-size: 13px; }
+.rv footer time { color: var(--muted); font-size: 12px; }
+.rv-gift { font-size: 11.5px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--ink-2); }
+.rv-book { display: flex; flex-direction: column; gap: 4px; width: 64px; font-size: 11.5px; line-height: 1.35; text-decoration: none; color: var(--ink-2); }
+.rv-book span { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.linkish { background: none; border: 0; padding: 0; color: var(--muted); font-size: 12px; text-decoration: underline; margin-left: auto; }
+.rv-form { border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; background: var(--paper); margin-bottom: 16px; }
+.rv-form textarea { width: 100%; }
+.rv-pick { display: flex; flex-wrap: wrap; gap: 6px; border: 0; padding: 0; margin: 4px 0 12px; }
+.rv-pick legend { font-size: 14px; font-weight: 600; margin-bottom: 6px; padding: 0; }
+.rv-pick .chip { display: inline-flex; padding: 0; border: 0; background: none; }
+.rv-pick .chip input { position: absolute; opacity: 0; pointer-events: none; }
+.rv-pick .chip span { border: 1px solid var(--line-2); background: var(--bg); padding: 6px 12px; border-radius: 999px; font-size: 13.5px; color: var(--ink-2); cursor: pointer; }
+.rv-pick .chip input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.rv-pick .chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rv-more { margin: 4px 0 12px; }
+.rv-more summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+.rv-form label.check { display: flex; gap: 8px; align-items: baseline; font-size: 14px; }
+.rv-mylist li { display: block; }
+.badge.st-pending { background: #f6ecd3; color: #7a5a12; }
+.badge.st-published { background: #e4ebe3; color: #35563f; }
+.badge.st-hidden, .badge.st-rejected { background: #f3e1de; color: #8a3324; }
+@media (max-width: 600px) {
+  .rv { padding: 12px 14px; gap: 10px; }
+  .rv-grid { grid-template-columns: 1fr; }
+  .rv-book { width: 48px; }
+}
