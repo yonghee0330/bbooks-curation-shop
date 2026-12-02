@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """책 정보 수집 — data/issues/**/*.json · data/house/*.json 의 모든 추천 항목마다
 
-  1) 알라딘 Open API(ItemSearch → ItemLookUp)로 ISBN·표지·정가·분류·쪽수
-  2) 알라딘 상품 페이지 소개 블록(getContents Introduce)으로 책소개·목차
+  1) 카카오 책 검색 API로 ISBN 찾기 (알라딘 Open API는 2026-10-30 서비스 종료)
+  2) 알라딘 상품 페이지(wproduct.aspx?ISBN=)의 JSON-LD·분류·정가·쪽수로 표지·가격·분류
+  3) 알라딘 상품 페이지 소개 블록(getContents Introduce)으로 책소개·목차
+  카카오 키: .secrets/supabase.json → kakao.rest_api_key (또는 KAKAO_REST_KEY 환경변수)
   (예스24 검색은 스크립트 접근 시 메인으로 돌려보내 오매칭 위험 → 쓰지 않음. 목차가 없으면 비워 둠)
 
 결과는 data/cache/books/<isbn13>.json. 표지는 알라딘 이미지 주소(cover500)를 그대로 씀.
@@ -34,27 +36,27 @@ REFRESH = '--refresh' in sys.argv
 REPARSE = '--reparse' in sys.argv  # 네트워크 없이 raw 캐시로 소개·목차만 다시 파싱
 
 
-def ttb_key():
-    p = os.path.join(ROOT, '..', 'bbooks-curation', 'config.json')
-    key = os.environ.get('ALADIN_TTB_KEY')
+def kakao_key():
+    key = os.environ.get('KAKAO_REST_KEY')
+    p = os.path.join(ROOT, '.secrets', 'supabase.json')
     if not key and os.path.exists(p):
-        key = json.load(open(p, encoding='utf-8')).get('aladin_ttb_key')
+        key = (json.load(open(p, encoding='utf-8')).get('kakao') or {}).get('rest_api_key')
     if not key:
-        sys.exit('알라딘 TTB 키가 없습니다 (ALADIN_TTB_KEY 환경변수 또는 bbooks-curation/config.json)')
+        sys.exit('카카오 REST 키가 없습니다 (KAKAO_REST_KEY 환경변수 또는 .secrets/supabase.json kakao.rest_api_key)')
     return key
 
 
-KEY = ttb_key()
+KEY = kakao_key()
 _last = {}
 
 
-def get(url, referer=None, host_gap=3.0):
+def get(url, referer=None, host_gap=3.0, headers=None):
     host = urllib.parse.urlparse(url).netloc
     wait = host_gap - (time.time() - _last.get(host, 0))
     if wait > 0:
         time.sleep(wait)
     req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept-Language': 'ko-KR,ko;q=0.9',
-                                               **({'Referer': referer} if referer else {})})
+                                               **({'Referer': referer} if referer else {}), **(headers or {})})
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
@@ -74,20 +76,33 @@ def get(url, referer=None, host_gap=3.0):
             time.sleep(4 * (attempt + 1))
 
 
+def kakao_search(query, target=None, size=20):
+    """카카오 책 검색 → [{title, author, translator, publisher, isbn13, isbn10, status, price, thumb, date, contents}]"""
+    q = {'query': query, 'size': size, **({'target': target} if target else {})}
+    txt = get('https://dapi.kakao.com/v3/search/book?' + urllib.parse.urlencode(q), host_gap=0.3,
+              headers={'Authorization': f'KakaoAK {KEY}'})
+    try:
+        docs = json.loads(txt).get('documents') or []
+    except ValueError:
+        print('   ! 카카오 응답 오류, 건너뜀:', query)
+        return []
+    out = []
+    for d in docs:
+        parts = (d.get('isbn') or '').split()
+        out.append({'title': d.get('title', ''), 'author': ', '.join(d.get('authors') or []),
+                    'translator': ', '.join(d.get('translators') or []), 'publisher': d.get('publisher', ''),
+                    'isbn13': next((x for x in parts if len(x) == 13), ''), 'isbn10': next((x for x in parts if len(x) == 10), ''),
+                    'status': d.get('status', ''), 'price': d.get('price'), 'thumb': d.get('thumbnail', ''),
+                    'date': (d.get('datetime') or '')[:10], 'contents': d.get('contents', '')})
+    return out
+
+
 def api(op, **params):
-    q = {'ttbkey': KEY, 'output': 'js', 'Version': '20131101', **params}
-    url = f'https://www.aladin.co.kr/ttb/api/{op}.aspx?' + urllib.parse.urlencode(q)
-    for attempt in range(4):  # 알라딘이 가끔 JSON 대신 오류 페이지를 줌 → 잠시 쉬고 재시도
-        txt = get(url, host_gap=1.0) or ''
-        try:
-            return json.loads(txt)
-        except ValueError:
-            try:  # 알라딘 js 출력은 가끔 제어문자/역슬래시가 섞여 있음
-                return json.loads(re.sub(r'[\x00-\x1f]', ' ', txt).replace("\\'", "'"))
-            except ValueError:
-                time.sleep(5 * (attempt + 1))
-    print('   ! 알라딘 응답 오류, 건너뜀:', params.get('Query') or params.get('ItemId'))
-    return {}
+    """예전 알라딘 Open API 자리 (2026-10-30 종료). ItemSearch 만 카카오 검색으로 흉내 낸다 (tools/edit.py search 용)."""
+    if op != 'ItemSearch':
+        return {}
+    return {'item': [{'isbn13': x['isbn13'], 'title': x['title'], 'author': x['author'], 'publisher': x['publisher'],
+                      'pubDate': x['date'], 'priceStandard': x['price']} for x in kakao_search(params.get('Query', ''), size=params.get('MaxResults', 10))]}
 
 
 def norm(s):
@@ -111,8 +126,7 @@ def find_item(book):
     want_t, want_p, want_a = norm(main), norm(book.get('publisher')), norm((book.get('author') or '').split('·')[0].split(',')[0])
     best, best_score, items = None, -1, []
     for q in ([book.get('search')] if book.get('search') else []) + [f"{main} {book.get('publisher') or ''}".strip(), main]:
-        res = api('ItemSearch', Query=q, QueryType='Keyword', SearchTarget='Book', MaxResults=20, Sort='Accuracy')
-        items = res.get('item') or []
+        items = [it for it in kakao_search(q) if it['isbn13']]
         for it in items:
             t, p, au = norm(html.unescape(it.get('title', ''))), norm(it.get('publisher')), norm(it.get('author'))
             score = 0
@@ -124,14 +138,15 @@ def find_item(book):
                 score += 3
             if want_a and len(want_a) >= 2 and want_a[:3] in au:
                 score += 3
-            if it.get('mallType') == 'BOOK':
+            if it.get('status') == '정상판매':
                 score += 1
-            score += min(int(it.get('salesPoint') or 0), 50000) / 50000
+            if want_t and t == want_t:  # 「주님」이 「주님의 기도」에 잡히지 않게: 제목이 똑같으면 우선
+                score += 3
             if score > best_score:
                 best, best_score = it, score
         if best_score >= 9:
             break
-    isbn = (best.get('isbn13') or best.get('isbn')) if best and best_score >= 8 else None
+    isbn = best.get('isbn13') if best and best_score >= 8 else None
     if not isbn:
         print(f'   ? 일치 없음: {book["title"]} / {book.get("publisher")} → 후보', [(html.unescape(i["title"])[:24], i["publisher"]) for i in items[:3]])
     MATCH[mk] = {'isbn': isbn, 't': int(time.time()), 'score': round(best_score, 1)}
@@ -189,6 +204,75 @@ def aladin_contents(isbn10, item_id, isbn13):
     return parse_contents(raw)
 
 
+STOCK = {'https://schema.org/OutOfStock': '품절', 'https://schema.org/Discontinued': '절판', 'https://schema.org/SoldOut': '품절'}
+
+
+def aladin_page(isbn):
+    """알라딘 상품 페이지 → 예전 ItemLookUp 과 같은 모양의 기록. 페이지가 없으면 카카오 정보만으로."""
+    k = next(iter(kakao_search(isbn, target='isbn', size=1)), None) if not isbn.startswith('K') else None
+    p = get(f'https://www.aladin.co.kr/shop/wproduct.aspx?ISBN={isbn}')
+    ld = {}
+    for m in re.finditer(r'(?s)<script type="application/ld\+json">(.*?)</script>', p or ''):
+        try:
+            j = json.loads(m.group(1))
+        except ValueError:
+            continue
+        if j.get('@type') == 'Book':
+            ld = j
+            break
+    if not ld and not k:
+        print('   ! 조회 실패', isbn)
+        return None
+
+    def rx(pat, flags=0):
+        m = re.search(pat, p or '', flags)
+        return html.unescape(m.group(1)).strip() if m else ''
+    item_id = rx(r'wproduct\.aspx\?ItemId=(\d+)')
+    cat = rx(r'(?s)id="ulCategory"[^>]*>(.*?)</ul>')
+    cat = re.sub(r'<[^>]+>', '', cat).replace('\xa0', ' ')
+    cat = re.split(r'\s*접기\s*', cat.strip())[0] if cat else ''
+    cat = '>'.join(x.strip() for x in cat.split('>') if x.strip())
+    std = rx(r'정가</div><div class="Ritem"><del>([\d,]+)원') or rx(r'정가[^<]{0,20}</div>\s*<div class="Ritem">\s*(?:<del>)?([\d,]+)원')
+    work = (ld.get('workExample') or [{}])[0] if ld else {}
+    offer = ld.get('offers') or {}
+    cover = ld.get('image') or ''
+    status = ''
+    if k and ('절판' in k['status'] or '품절' in k['status']):
+        status = '절판' if '절판' in k['status'] else '품절'
+    elif STOCK.get(offer.get('availability')):
+        status = STOCK[offer['availability']]
+    auth = ld.get('author') or {}
+    auth = auth[0] if isinstance(auth, list) and auth else auth
+    if k:
+        author = k['author'] + (' (지은이)' if k['author'] else '') + (f", {k['translator']} (옮긴이)" if k['translator'] else '')
+    else:
+        author = (auth.get('name') or '') + ' (지은이)'
+    return {
+        'isbn13': isbn,
+        'isbn10': (k or {}).get('isbn10') or '',
+        'itemId': int(item_id) if item_id else None,
+        'title': html.unescape(ld.get('name') or (k or {}).get('title', '')),
+        'subTitle': re.sub(r'^\s*-\s*', '', rx(r'<span class="Ere_sub1_title">(.*?)</span>')),
+        'originalTitle': rx(r'원제\s*:\s*([^<]+)<'),
+        'author': author,
+        'authors': [],
+        'publisher': ((ld.get('publisher') or {}).get('name') if isinstance(ld.get('publisher'), dict) else '') or (k or {}).get('publisher', ''),
+        'pubDate': work.get('datePublished') or (k or {}).get('date', ''),
+        'priceStandard': int(std.replace(',', '')) if std else (k or {}).get('price'),
+        'priceSales': offer.get('price'),
+        'pages': int(rx(r'(\d+)쪽')) if rx(r'(\d+)쪽') else None,
+        'category': cat,
+        'series': '',
+        'description': (k or {}).get('contents') or html.unescape(ld.get('description') or ''),
+        'coverUrl': cover.replace('/cover500/', '/cover200/') if cover else (k or {}).get('thumb', ''),
+        'link': ld.get('url') or '',
+        'stockStatus': status,
+        'toc': '', 'intro': '', 'publisherReview': '',
+        'fetchedAt': time.strftime('%Y-%m-%d %H:%M'),
+        'sources': [s for s, ok in (('aladin-product', bool(ld)), ('kakao', bool(k))) if ok],
+    }
+
+
 def fetch_book(book):
     isbn = find_item(book)
     if not isbn:
@@ -205,43 +289,12 @@ def fetch_book(book):
         return isbn
     if os.path.exists(path) and not REFRESH:
         return isbn
-    res = api('ItemLookUp', ItemId=isbn, ItemIdType='ISBN13' if len(isbn) == 13 else 'ISBN',
-              Cover='Big', OptResult='authors,ratingInfo,Toc,fulldescription,Story,categoryIdList')
-    items = res.get('item') or []
-    if not items:
-        print('   ! 조회 실패', isbn, res.get('errorMessage'))
+    rec = aladin_page(isbn)
+    if not rec:
         return None
-    it = items[0]
-    sub = it.get('subInfo') or {}
-    rec = {
-        'isbn13': it.get('isbn13') or isbn,
-        'isbn10': it.get('isbn'),
-        'itemId': it.get('itemId'),
-        'title': html.unescape(it.get('title', '')),
-        'subTitle': html.unescape(sub.get('subTitle') or ''),
-        'originalTitle': html.unescape(sub.get('originalTitle') or ''),
-        'author': html.unescape(it.get('author', '')),
-        'authors': sub.get('authors') or [],
-        'publisher': html.unescape(it.get('publisher', '')),
-        'pubDate': it.get('pubDate'),
-        'priceStandard': it.get('priceStandard'),
-        'priceSales': it.get('priceSales'),
-        'pages': sub.get('itemPage'),
-        'category': it.get('categoryName'),
-        'series': (it.get('seriesInfo') or {}).get('seriesName'),
-        'description': html.unescape(it.get('description') or ''),
-        'coverUrl': it.get('cover'),
-        'link': html.unescape(it.get('link') or ''),
-        'stockStatus': it.get('stockStatus'),
-        'toc': clean_html(sub.get('toc') or ''),
-        'intro': clean_html(sub.get('fulldescription') or ''),
-        'publisherReview': clean_html(sub.get('fulldescription2') or ''),
-        'fetchedAt': time.strftime('%Y-%m-%d %H:%M'),
-        'sources': ['aladin-api'],
-    }
     # 상품 페이지 소개 블록
-    if rec['isbn10'] and rec['itemId']:
-        blocks = aladin_contents(rec['isbn10'], rec['itemId'], rec['isbn13'])
+    if (rec['isbn10'] or rec['isbn13'].startswith('K')) and rec['itemId']:
+        blocks = aladin_contents(rec['isbn10'] or rec['isbn13'], rec['itemId'], rec['isbn13'])
         if blocks:
             rec['sources'].append('aladin-page')
         for k, v in blocks.items():

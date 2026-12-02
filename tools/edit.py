@@ -8,7 +8,7 @@
   python3 tools/edit.py isbn <항목ID> 9788932823447      # 알라딘 연결 바꾸기 (책 정보·표지 자동으로 받아 옴)
   python3 tools/edit.py isbn <항목ID> none               # '국내 책 없음'으로 표시 (다시 검색하지 않음)
   python3 tools/edit.py isbn <항목ID> auto               # 연결을 지우고 제목으로 다시 자동 검색
-  python3 tools/edit.py search "고백록 아우구스티누스"     # 알라딘 검색 — ISBN 후보 고르기
+  python3 tools/edit.py search "고백록 아우구스티누스"     # 책 검색(카카오) — ISBN 후보 고르기
   python3 tools/edit.py hide <항목ID>   /  unhide <항목ID>  # 사이트에서 숨기기 / 되돌리기
   python3 tools/edit.py cover <ISBN> https://…/cover.jpg  # 표지 이미지 주소로 바꾸기
   python3 tools/edit.py cover <ISBN> ~/Desktop/표지.jpg     # 내 컴퓨터 이미지로 바꾸기 (site/assets/covers/ 로 복사)
@@ -165,9 +165,8 @@ def cmd_search(q):
     sys.argv = [sys.argv[0]]
     sys.path.insert(0, ROOT)
     import fetch
-    res = fetch.api('ItemSearch', Query=q, QueryType='Keyword', SearchTarget='Book', MaxResults=10, Sort='Accuracy')
-    for it in res.get('item') or []:
-        print(f"{it.get('isbn13')}  {it['title'][:60]}\n               {it.get('author', '')[:40]} / {it.get('publisher')} / {it.get('pubDate')} / 정가 {it.get('priceStandard')}")
+    for it in fetch.kakao_search(q, size=10):  # 알라딘 Open API 종료(2026-10-30) → 카카오 책 검색
+        print(f"{it['isbn13']}  {it['title'][:60]}\n               {it['author'][:40]} / {it['publisher']} / {it['date']} / 정가 {it['price']} / {it['status']}")
 
 
 def cmd_hide(iid, on):

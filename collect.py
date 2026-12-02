@@ -347,6 +347,9 @@ def teum(since):
             title = text_of(h1.group(1)) if h1 else meta(p, 'og:title')
             dm = re.search(r'<span class="text-slate-600[^"]*">\s*(20\d\d)\.(\d\d)\.(\d\d)\s*</span>', p)
             d = f'{dm.group(1)}-{dm.group(2)}-{dm.group(3)}' if dm else ''
+            if not d:  # 2026-12 maily 화면 변경: 날짜 span 이 없어짐 → 메타 태그
+                pm = re.search(r'article:published_time"\s+content="(20\d\d-\d\d-\d\d)', p)
+                d = pm.group(1) if pm else ''
             subt = re.search(r'</h1>\s*<div[^>]*>\s*<h2[^>]*>(.*?)</h2>', p, re.S)
             no_m = re.match(r'(\d+)호\s*[:：]\s*(.*)', title)
             no, name = (no_m.group(1), no_m.group(2)) if no_m else ('', title)
