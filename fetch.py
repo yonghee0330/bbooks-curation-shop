@@ -228,6 +228,7 @@ def aladin_page(isbn):
         m = re.search(pat, p or '', flags)
         return html.unescape(m.group(1)).strip() if m else ''
     item_id = rx(r'wproduct\.aspx\?ItemId=(\d+)')
+    kcode = rx(r'ISBN=(K\d{6,})') or (re.search(r'/(k\d{6,})_\d', ld.get('image') or '') or [None, ''])[1].upper()  # 소개·목차 블록은 알라딘 상품 코드(K…)로만 열림
     cat = rx(r'(?s)id="ulCategory"[^>]*>(.*?)</ul>')
     cat = re.sub(r'<[^>]+>', '', cat).replace('\xa0', ' ')
     cat = re.split(r'\s*접기\s*', cat.strip())[0] if cat else ''
@@ -250,6 +251,7 @@ def aladin_page(isbn):
     return {
         'isbn13': isbn,
         'isbn10': (k or {}).get('isbn10') or '',
+        'kcode': kcode,
         'itemId': int(item_id) if item_id else None,
         'title': html.unescape(ld.get('name') or (k or {}).get('title', '')),
         'subTitle': re.sub(r'^\s*-\s*', '', rx(r'<span class="Ere_sub1_title">(.*?)</span>')),
@@ -293,8 +295,9 @@ def fetch_book(book):
     if not rec:
         return None
     # 상품 페이지 소개 블록
-    if (rec['isbn10'] or rec['isbn13'].startswith('K')) and rec['itemId']:
-        blocks = aladin_contents(rec['isbn10'] or rec['isbn13'], rec['itemId'], rec['isbn13'])
+    code = rec.get('kcode') or rec['isbn10'] or (rec['isbn13'] if rec['isbn13'].startswith('K') else '')
+    if code and rec['itemId']:
+        blocks = aladin_contents(code, rec['itemId'], rec['isbn13'])
         if blocks:
             rec['sources'].append('aladin-page')
         for k, v in blocks.items():

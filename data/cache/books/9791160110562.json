@@ -1,6 +1,7 @@
 {
  "isbn13": "9791160110562",
  "isbn10": "1160110565",
+ "kcode": "",
  "itemId": 407446693,
  "title": "말씀의 우물",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:54",
+ "fetchedAt": "2026-12-02 19:45",
  "sources": [
   "kakao"
  ],

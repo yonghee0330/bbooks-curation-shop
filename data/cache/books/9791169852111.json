@@ -1,6 +1,7 @@
 {
  "isbn13": "9791169852111",
  "isbn10": "",
+ "kcode": "",
  "itemId": 396816659,
  "title": "삶은 사유가 아니라 돌파다",
  "subTitle": "러시아 대문호 톨스토이가 죽음 직전 깨달은 인생의 법칙",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:53",
+ "fetchedAt": "2026-12-02 19:44",
  "sources": [
   "aladin-product",
   "kakao"

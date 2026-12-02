@@ -1,6 +1,7 @@
 {
  "isbn13": "9788933100011",
  "isbn10": "8933100016",
+ "kcode": "",
  "itemId": 133986,
  "title": "주님",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:56",
+ "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "aladin-product",
   "kakao"

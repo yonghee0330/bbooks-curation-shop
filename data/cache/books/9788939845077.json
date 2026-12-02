@@ -1,6 +1,7 @@
 {
  "isbn13": "9788939845077",
  "isbn10": "",
+ "kcode": "",
  "itemId": 341981961,
  "title": "의사, 주석중",
  "subTitle": "사람을 사랑한, 삶을 사랑한 진짜 의사의 이야기",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:34",
+ "fetchedAt": "2026-12-02 19:58",
  "sources": [
   "aladin-product",
   "kakao"

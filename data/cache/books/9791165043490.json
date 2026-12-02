@@ -1,6 +1,7 @@
 {
  "isbn13": "9791165043490",
  "isbn10": "1165043491",
+ "kcode": "K342838119",
  "itemId": 298033818,
  "title": "리퀴드 처치 : 새로운 세대를 새롭게 적시는 교회",
  "subTitle": "그리스도를 위해  당신의 도시를 흠뻑 적실 6개의 강한 물줄기",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/29803/38/cover200/k342838119_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=298033818",
  "stockStatus": "",
- "toc": "",
- "intro": "",
+ "toc": "​추천사\n\n서문\n\n프롤로그\n\nPART 1 힘차게 흐르는 생명수\n\nchapter 1 더 깊은 곳으로 뛰어들라\n\nchapter 2 리퀴드교회의 우연한 탄생\n\nchapter 3 리퀴드교회의 침수 전략 ​\n\nPART 2 거센 강을 이루는 여섯 개의 물줄기\n\nchapter 4 소외된 사람들을 사랑하라 : 특수장애 사역\n\nchapter 5 상상력에 불을 붙여라 : 창의적 커뮤니케이션\n\nchapter 6 갈증을 해소해주어라 : 긍휼 사역\n\nchapter 7 세대를 통합하라 : 사역 합병\n\nchapter 8 나눔을 격려하라 : 놀랍도록 풍성한 나눔\n\nchapter 9 숨겨진 재능을 개발하라 : 리더십 문화\n\nPART 3 성령과 함께 흘러가기\n\n​chapter 10 강은 관통하여 흐른다\n\nchapter 11 어떻게 당신의 도시를 적실 것인가?\n\nchapter 12 리더들을 위한 제안\n\n미주\n\n성경 색인",
+ "intro": "미국에서도 영적으로 가장 메말랐다는 북동부지역 뉴저지주에서 지역사회에 큰 영향을 주며 여러 세대, 특히 MZ세대의 열정적인 참여 속에 급성장하고 있는 리퀴드교회liquid church의 역동적인 6가지 사역에 관한 이야기이다.\n\n리퀴드교회는 영어 교사인 평신도 팀 루카스가 20대 청년 12명과 시작한 청년부 모임으로 시작되었으며, 6가지 침수 전략을 통해 세상을 적시는 에스겔 성전 환상(겔 47장)과 예수님이 목마른 사람을 만나주시는 수가 성 우물(요 4장)을 그들의 지역에 구현하고 있다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:27",
+ "fetchedAt": "2026-12-02 19:54",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/29803/38/cover500/k342838119_1.jpg"
 }

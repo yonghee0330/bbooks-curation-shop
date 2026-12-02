@@ -1,6 +1,7 @@
 {
  "isbn13": "9791165045425",
  "isbn10": "1165045427",
+ "kcode": "K462932370",
  "itemId": 342987413,
  "title": "모든 것이 은혜, 은혜, 은혜",
  "subTitle": "은혜 안에 살아가는 삶의 이야기",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/34298/74/cover200/k462932370_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=342987413",
  "stockStatus": "",
- "toc": "",
+ "toc": "프롤로그\n\nPART 1 Song Stories\n\n1 어머니의 기도\n\n2 행복\n\n3 감사\n\n4 은혜\n\n5 충만\n\n6 가장 귀한 삶\n\n7 일상\n\n8 정결한 그릇\n\n9 청년의 기도\n\n10 가장 좋은 것을 주시는 하나님\n\n11 두 렙돈\n\n12 하나님의 부르심\n\n13 예수께로 오세요\n\n14 여정\n\n15 주의 은혜라\n\nPART 2 Music Scores\n\n1 어머니의 기도\n\n2 행복\n\n3 감사\n\n4 충만\n\n5 은혜\n\n6 가장 귀한 삶\n\n7 일상\n\n8 정결한 그릇\n\n9 청년의 기도\n\n10 가장 좋은 것을 주시는 하나님\n\n11 두 렙돈\n\n12 하나님의 부르심\n\n13 예수께로 오세요\n\n14 여정\n\n15 주의 은혜라\n\n에필로그",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:34",
+ "fetchedAt": "2026-12-02 19:57",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/34298/74/cover500/k462932370_1.jpg"
 }

@@ -1,6 +1,7 @@
 {
  "isbn13": "9791191822762",
  "isbn10": "",
+ "kcode": "",
  "itemId": 404919437,
  "title": "마태복음 4-7장 주석",
  "subTitle": "마태복음 4:1-7:29의 비평 석의 주석 (ICC)",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 16:45",
+ "fetchedAt": "2026-12-02 19:59",
  "sources": [
   "aladin-product",
   "kakao"

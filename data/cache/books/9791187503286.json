@@ -1,6 +1,7 @@
 {
  "isbn13": "9791187503286",
  "isbn10": "1187503282",
+ "kcode": "K002633307",
  "itemId": 253099652,
  "title": "예수님은 그리스도 1~10 세트 - 전10권",
  "subTitle": "",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/25309/96/cover200/k002633307_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=253099652",
  "stockStatus": "",
- "toc": "",
- "intro": "",
+ "toc": "나의 보물 1호\n\n성경의 주인공은 누구일까?\n\n세 분이면서 하나이신 하나님\n\n그리스도를 위해 창조된 모든 세계\n\n남자와 여자를 창조하시고\n\n내 맘대로 할래!\n\n하나님이 사람이 되셨다고?\n\n예수님은 나의 그리스도\n\n나는야 하나님의 성전!\n\n하나님의 최고 걸작품",
+ "intro": "우리 아이에게 들려주고 싶은 그리스도 예수님 이야기. 수년에 걸친 엄마의 기도가 소중한 열권의 창작성경동화로 태어났다. '언약의책'이 우체부가 되어 전해드리는 '예수님은 그리스도' 10권 시리즈로, 예수님이 누구신지, 그리스도가 무슨 뜻인지, 왜 예수를 믿어야 하는지 궁극적 물음에 답한다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:19",
+ "fetchedAt": "2026-12-02 19:52",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/25309/96/cover500/k002633307_1.jpg"
 }

@@ -1,6 +1,7 @@
 {
  "isbn13": "9791194212126",
  "isbn10": "",
+ "kcode": "",
  "itemId": 388939259,
  "title": "대화가 필요한 순간",
  "subTitle": "세상과 나를 바꾸는 42가지 대화의 기술",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:50",
+ "fetchedAt": "2026-12-02 19:43",
  "sources": [
   "aladin-product",
   "kakao"

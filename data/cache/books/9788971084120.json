@@ -1,6 +1,7 @@
 {
  "isbn13": "9788971084120",
  "isbn10": "",
+ "kcode": "",
  "itemId": 407446693,
  "title": "그리스도교 영성 역사: 고대 편개정판",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:38",
+ "fetchedAt": "2026-12-02 19:45",
  "sources": [
   "kakao"
  ],

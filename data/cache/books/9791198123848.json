@@ -1,6 +1,7 @@
 {
  "isbn13": "9791198123848",
  "isbn10": "1198123842",
+ "kcode": "",
  "itemId": 407446693,
  "title": "한국교회 역사 속 에큐메니컬 운동",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:09",
+ "fetchedAt": "2026-12-02 20:03",
  "sources": [
   "kakao"
  ],

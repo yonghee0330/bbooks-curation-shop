@@ -1,6 +1,7 @@
 {
  "isbn13": "9791161438030",
  "isbn10": "1161438033",
+ "kcode": "K322832360",
  "itemId": 312505971,
  "title": "종교와 과학의 만남",
  "subTitle": "두 세계를 잇는 하나의 시선",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/31250/59/cover200/k322832360_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=312505971",
  "stockStatus": "",
- "toc": "",
- "intro": "",
+ "toc": "머리말\n\n1부_ 종교적 인간, 과학적 인간\n\n1장 종교성의 유래\n\n1. 희망의 구체화\n\n2. 보편적 종교성의 근거\n\n3. 종교성에 대한 이론\n\n2장 종교의 이상과 현실\n\n1. 종교의 역할\n\n2. 사회적 문제와 종교적 처방\n\n3. 진실한 종교의 요소\n\n3장 합리적 인간\n\n1. 이성의 흥망성쇠\n\n2. 이성의 역할과 한계\n\n3. 합리적 삶과 행복\n\n4. 진실한 과학의 요소\n\n2부_ 조화와 갈등\n\n4장 갈등의 역사\n\n1. 갈릴레이 종교재판: 천동설과 지동설\n\n2. 진화론과 창조론\n\n3. 과학주의(Scientism)와 종교 근본주의(Religious Fundamentalism)\n\n5장 종교와 과학\n\n1. 이슬람교와 과학\n\n2. 불교와 과학\n\n3. 기독교와 과학\n\n3부_ 상보적 관계\n\n6장 이성과 신앙\n\n1. 강한 합리주의(Strict Rationalism)\n\n2. 강한 신앙주의(Strict Fideism)\n\n3. 온건한 합리주의와 신앙주의(Soft Rationalism and Soft Fideism)\n\n4. 비평적 합리주의(Critical Rationalism)\n\n7장 종교와 과학의 관계\n\n1. 종교와 과학의 관계\n\n2. 전향적 관계의 정립\n\n8장 상보적 관계를 위한 근거\n\n1. 신학적 근거(Theological Rationale)\n\n2. 인식론적 근거(Epistemological Rationale)\n\n3. 목적론적 근거(Teleological Rationale)\n\n4. 실용적 근거(Practical Rationale)\n\n참고문헌",
+ "intro": "문화 현상인 종교와 과학의 바람직한 요소와 긍정적 역할을 찾아보고 그 진실성을 논하였다. 그다음으로 종교와 과학의 관계가 어떤 모습을 보여왔는지 그 역사를 살펴보며, 갈등의 배경과 근본적 원인, 정치적 의도를 다뤘다.\n\n마지막으로 이성과 신앙의 관계를 분석하며, 각자의 입장인 합리주의와 신앙주의의 주장을 알아보고 상보를 이룰 견해를 제시하였다. 참된 지식에 이르는 신뢰할 만한 수단인 이성, 논리와 예측을 넘어서는 종교. 종교와 과학 또는 이성과 신앙 사이 내적 갈등의 역사와 공존의 길을 조망한다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:31",
+ "fetchedAt": "2026-12-02 19:56",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/31250/59/cover500/k322832360_1.jpg"
 }

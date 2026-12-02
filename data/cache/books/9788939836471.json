@@ -1,6 +1,7 @@
 {
  "isbn13": "9788939836471",
  "isbn10": "8939836472",
+ "kcode": "",
  "itemId": 407446693,
  "title": "코이노니아",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:51",
+ "fetchedAt": "2026-12-02 19:43",
  "sources": [
   "kakao"
  ],

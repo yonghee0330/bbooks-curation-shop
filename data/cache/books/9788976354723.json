@@ -1,6 +1,7 @@
 {
  "isbn13": "9788976354723",
  "isbn10": "",
+ "kcode": "",
  "itemId": 406628197,
  "title": "푸른 물고기",
  "subTitle": "편지로 읽는 마르코복음서",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:52",
+ "fetchedAt": "2026-12-02 19:44",
  "sources": [
   "aladin-product",
   "kakao"

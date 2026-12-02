@@ -1,6 +1,7 @@
 {
  "isbn13": "9788975754364",
  "isbn10": "8975754367",
+ "kcode": "",
  "itemId": 235766577,
  "title": "천로역정",
  "subTitle": "현세로부터 내세로 가는 순례자의 여행기",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:29",
+ "fetchedAt": "2026-12-02 19:55",
  "sources": [
   "aladin-product",
   "kakao"

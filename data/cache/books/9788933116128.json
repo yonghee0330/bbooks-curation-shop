@@ -1,6 +1,7 @@
 {
  "isbn13": "9788933116128",
  "isbn10": "",
+ "kcode": "",
  "itemId": 402855384,
  "title": "길 진리 생명 기도",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:51",
+ "fetchedAt": "2026-12-02 19:43",
  "sources": [
   "aladin-product",
   "kakao"

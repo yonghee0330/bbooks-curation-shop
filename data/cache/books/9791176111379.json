@@ -1,6 +1,7 @@
 {
  "isbn13": "9791176111379",
  "isbn10": "",
+ "kcode": "",
  "itemId": 406017492,
  "title": "갈릴래아 예수",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:13",
+ "fetchedAt": "2026-12-02 20:04",
  "sources": [
   "aladin-product",
   "kakao"

@@ -1,6 +1,7 @@
 {
  "isbn13": "9788969073785",
  "isbn10": "",
+ "kcode": "",
  "itemId": 344760105,
  "title": "바위 주대범의 교회음악 산책",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:10",
+ "fetchedAt": "2026-12-02 20:03",
  "sources": [
   "aladin-product",
   "kakao"

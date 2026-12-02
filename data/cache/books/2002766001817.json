@@ -1,6 +1,7 @@
 {
  "isbn13": "2002766001817",
  "isbn10": "",
+ "kcode": "",
  "itemId": 407446693,
  "title": "보나벤뚜라에 의한 아씨시의 성프란치스꼬 대전기",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 16:47",
+ "fetchedAt": "2026-12-02 20:00",
  "sources": [
   "kakao"
  ],

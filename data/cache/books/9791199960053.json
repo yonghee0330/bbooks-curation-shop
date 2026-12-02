@@ -1,6 +1,7 @@
 {
  "isbn13": "9791199960053",
  "isbn10": "",
+ "kcode": "",
  "itemId": 404235530,
  "title": "믿음없는 과학은 존재하지 않는다",
  "subTitle": "하버드 물리학자의 무신론 탈출기",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 16:49",
+ "fetchedAt": "2026-12-02 20:05",
  "sources": [
   "aladin-product",
   "kakao"

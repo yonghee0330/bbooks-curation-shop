@@ -1,6 +1,7 @@
 {
  "isbn13": "9788994252452",
  "isbn10": "8994252452",
+ "kcode": "",
  "itemId": 407446693,
  "title": "가난한 자의 길을 따라서",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:57",
+ "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "kakao"
  ],

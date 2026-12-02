@@ -33,20 +33,6 @@ from datetime import datetime
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(ROOT, 'data')
-
-
-def load_intros():
-    """C.books가 직접 쓴 책 소개 — data/intros/*.json {isbn: 소개}. 알라딘·출판사 책소개 원문은 사이트에 싣지 않는다(저작권)."""
-    out = {}
-    d = os.path.join(DATA, 'intros')
-    if os.path.isdir(d):
-        for fn in sorted(os.listdir(d)):
-            if fn.endswith('.json') and not fn.startswith('_'):
-                out.update(json.load(open(os.path.join(d, fn), encoding='utf-8')))
-    return out
-
-
-INTROS = load_intros()
 SITE_DIR = os.path.join(ROOT, 'site')
 SHARE = '--share' in sys.argv  # 공유용(클로드 아티팩트): 폴더 주소 대신 index.html, 허용된 폰트만 → share/
 PAGES = '--pages' in sys.argv  # GitHub Pages 배포용 → docs/ (main 브랜치 /docs 에서 서빙)
@@ -737,11 +723,7 @@ def build_books(c):
                 if r2['book'] and r2['isbn'] != b['isbn13'] and r2['book'] not in mates:
                     mates.append(r2['book'])
         mates_html = ''.join(f'<a class="mate" href="{up}b/{x["isbn13"]}/">{cover(x, "cover xs")}<span>{e(x["short"])}</span></a>' for x in mates[:10])
-        intro = INTROS.get(b['isbn13'], '')
-        if b['isbn13'].startswith('custom-'):  # 직접 등록한 책은 C.books가 쓴 소개
-            intro = intro or b.get('intro') or b.get('description') or ''
-        aladin = b.get('link') or ('' if b['isbn13'].startswith('custom-') else f'https://www.aladin.co.kr/shop/wproduct.aspx?ISBN={b["isbn13"]}')
-        more = f'<p class="muted small"><a href="{e(aladin)}" target="_blank" rel="noopener">출판사 책소개는 알라딘에서 보기 ↗</a></p>' if aladin else ''
+        intro = b.get('intro') or b.get('description') or ''
         summary_line = f'{len(b["outside"])}개 매체 · {len(b["recs"])}편의 추천' + (f' · {ymd(b["first"])[:9]} ~ {ymd(b["last"])[:9]}' if b['first'] != b['last'] else '')
         body = f'''
 <div class="wrap crumbs"><a href="{up}">홈</a> › <a href="{up}{b['recs'][0]['issue']['path']}">{e(b['recs'][0]['issue']['title'])}</a></div>
@@ -780,14 +762,14 @@ def build_books(c):
     <button class="tab on" data-tab="intro">책소개</button>
     {'<button class="tab" data-tab="toc">목차 <small>' + str(n_toc) + '</small></button>' if n_toc else ''}
   </div>
-  <div class="tab-panel prose" data-panel="intro">{(paras(intro) + more) if intro else ('<p class="muted">C.books 책 소개를 준비하고 있어요.</p>' + more)}</div>
+  <div class="tab-panel prose" data-panel="intro">{paras(intro) or '<p class="muted">소개 정보가 아직 없어요.</p>'}</div>
   {f'<div class="tab-panel" data-panel="toc" hidden>{toc}</div>' if n_toc else ''}
 </section>
 
 {f'<section class="wrap block"><div class="sec-head"><h2>같은 호에서 함께 추천된 책</h2></div><div class="mates">{mates_html}</div></section>' if mates else ''}
 '''
         write(f'b/{b["isbn13"]}/index.html', page(f'{b["short"]} — {", ".join(MEDIA[m]["name"] for m in b["media"])} 추천 · {SITE["short"]}', body, 2,
-                                                   desc=(b['recs'][0]['summary'] or INTROS.get(b['isbn13']) or '')[:150], og_image=b.get('cover')))
+                                                   desc=(b['recs'][0]['summary'] or b.get('description') or '')[:150], og_image=b.get('cover')))
 
 
 def build_explore(c):

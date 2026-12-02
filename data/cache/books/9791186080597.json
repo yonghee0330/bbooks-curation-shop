@@ -1,6 +1,7 @@
 {
  "isbn13": "9791186080597",
  "isbn10": "1186080590",
+ "kcode": "K212534694",
  "itemId": 173811441,
  "title": "우리들의 크리스마스 이야기",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:17",
+ "fetchedAt": "2026-12-02 19:51",
  "sources": [
   "aladin-product",
   "kakao"

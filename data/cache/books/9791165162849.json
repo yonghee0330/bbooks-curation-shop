@@ -1,6 +1,7 @@
 {
  "isbn13": "9791165162849",
  "isbn10": "",
+ "kcode": "",
  "itemId": 407446693,
  "title": "기독교 협동조합론",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:13",
+ "fetchedAt": "2026-12-02 20:04",
  "sources": [
   "kakao"
  ],

@@ -1,6 +1,7 @@
 {
  "isbn13": "9788934118541",
  "isbn10": "8934118547",
+ "kcode": "",
  "itemId": 407446693,
  "title": "복음주의인물사",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:16",
+ "fetchedAt": "2026-12-02 19:51",
  "sources": [
   "kakao"
  ],

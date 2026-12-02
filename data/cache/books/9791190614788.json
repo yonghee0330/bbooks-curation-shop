@@ -1,6 +1,7 @@
 {
  "isbn13": "9791190614788",
  "isbn10": "1190614782",
+ "kcode": "K402933122",
  "itemId": 347771225,
  "title": "원 포인트로 복음을 설교하라",
  "subTitle": "",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/34777/12/cover200/k402933122_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=347771225",
  "stockStatus": "",
- "toc": "",
- "intro": "",
+ "toc": "프롤로그 •04\n\n1장 성경의 이야기\n\n2장 모든 성경 본문에서 그리스도의 복음을 선포하기\n\n3장 원 포인트 설교\n\n4장 원 포인트 복음 설교\n\n5장 원 포인트 복음 설교의 유형\n\n6장 원 포인트 복음 설교 감상",
+ "intro": "원 포인트 설교를 다룬 책이다. 원 포인트 설교는 하나의 주제를 다루는 설교다. 본문에서 하나의 주제를 선택하여 주제에 맞는 목적을 세우고 목적을 성취하기 위해 플롯을 구성하고 논리를 전개한다. 원 포인트 설교만을 다루지는 않는다. 팀 켈러의 복음 설교까지 다루었다. 팀 켈러는 설교 때마다 성경의 모든 본문에서 예수 그리스도가 성취하신 구원을 증거했다. 저자는 복음을 이해하기 위해 성경 전체를 바라보는 성경 해석의 원리도 정리해 준다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:32",
+ "fetchedAt": "2026-12-02 19:56",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/34777/12/cover500/k402933122_1.jpg"
 }

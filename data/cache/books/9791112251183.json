@@ -1,6 +1,7 @@
 {
  "isbn13": "9791112251183",
  "isbn10": "",
+ "kcode": "K602130849",
  "itemId": 400545756,
  "title": "떼이야르 드 샤르댕과 함께하는 138억 년 우주여행",
  "subTitle": "",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/40054/57/cover200/k602130849_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=400545756",
  "stockStatus": "",
- "toc": "",
+ "toc": "머리글① 정태옥 야고보\n\n머리글② 박영미 데레사\n\n일러두기\n\n제1강 과학과 종교 — 정적인 세계에서 동적인 우주로\n\n제2강 인간은 생물이다 — 생명의 기원과 복잡성-의식의 법칙\n\n제3강 물질과 정보 — 생명 영속성의 비밀과 별의 먼지\n\n제4강 생물의 진화 패턴 — 4진법 언어, 키메라 진화, 우주적 자아\n\n제5강 인간, 두 개의 얼굴 — 세 번의 퀀텀 점프와 정신의 탄생\n\n제6강 오메가 포인트 — 진화의 종착지와 AI 시대\n\n제7강 인류의 미래 — 핵융합, 접붙이기, 그리고 자비로운 하느님의 집\n\n부록① 떼이야르 드 샤르댕 연보\n\n부록② 용어 해설\n\n부록③ 함께 읽으면 좋은 책\n\n닫는 글",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:56",
+ "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/40054/57/cover500/k602130849_1.jpg"
 }

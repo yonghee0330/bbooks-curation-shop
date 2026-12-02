@@ -1,6 +1,7 @@
 {
  "isbn13": "9791176111218",
  "isbn10": "",
+ "kcode": "",
  "itemId": 400691320,
  "title": "나그함마디 문서",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:07",
+ "fetchedAt": "2026-12-02 20:02",
  "sources": [
   "aladin-product",
   "kakao"

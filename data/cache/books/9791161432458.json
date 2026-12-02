@@ -1,6 +1,7 @@
 {
  "isbn13": "9791161432458",
  "isbn10": "1161432450",
+ "kcode": "K652635511",
  "itemId": 194360592,
  "title": "유레카.익투스 요한복음",
  "subTitle": "",
@@ -19,12 +20,13 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=194360592",
  "stockStatus": "",
  "toc": "",
- "intro": "",
+ "intro": "요한복음은 지난 2천년 동안 하나님께서 은밀하게 감추어 둔 비서(秘書)이다. 세상 끝(종말)에 나타난 예수는 인류 사상사(진리사)의 끝을 장식한 분이고, 그것을 가장 완벽하게 표현한 책이 요한복음이다. 요한복음은 성경 전체의 압축파일이자 ‘하나님 나라 비전 프로젝트’의 마지막 마침표를 찍은 책이다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:17",
+ "fetchedAt": "2026-12-02 19:51",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/19436/5/cover500/k652635511_1.jpg"
 }

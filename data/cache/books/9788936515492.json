@@ -1,6 +1,7 @@
 {
  "isbn13": "9788936515492",
  "isbn10": "",
+ "kcode": "",
  "itemId": 306154928,
  "title": "왜 나는 예수를 닮아가는가",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:25",
+ "fetchedAt": "2026-12-02 19:53",
  "sources": [
   "aladin-product",
   "kakao"

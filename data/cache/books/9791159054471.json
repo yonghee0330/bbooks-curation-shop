@@ -1,6 +1,7 @@
 {
  "isbn13": "9791159054471",
  "isbn10": "1159054479",
+ "kcode": "K702633500",
  "itemId": 253247232,
  "title": "국가와 종교",
  "subTitle": "유럽 정신사 연구",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/25324/72/cover200/k702633500_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=253247232",
  "stockStatus": "",
- "toc": "",
+ "toc": "개정판 서문\n\n3판 서문\n\n서문\n\n제1장 플라톤 부흥\n\n1 시대의 문제\n\n2 신플라톤 형상의 성격\n\n3 신화의 해석\n\n4 플라톤의 비판적 의의\n\n제2장 그리스도교의 ‘신의 나라’와 플라톤의 이상국가\n\n1 플라톤 이상국가의 문제사적 의의\n\n2 그리스도교 출현의 의미와 신의 나라의 근본특질\n\n3 두 나라를 종합하는 유형: 토마스와 헤겔\n\n4 문제에 대한 비판적 해결의 길\n\n제3장 칸트의 세계질서 이념\n\n1 철학의 과제\n\n2 세계질서의 도덕적·종교적 기초\n\n3 세계질서의 조직원리\n\n4 역사의 이념\n\n제4장 나치스 세계관과 종교\n\n1 근대 유럽정신의 전개\n\n2 나치스정신과 그 세계관적 기초\n\n3 나치스 세계관에서의 종교이념\n\n4 유럽문화의 위기 문제\n\n보론: 가톨리시즘과 프로테스탄티즘\n\n옮긴이 후기: 신적인 것의 정치철학",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:01",
+ "fetchedAt": "2026-12-02 20:01",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/25324/72/cover500/k702633500_1.jpg"
 }

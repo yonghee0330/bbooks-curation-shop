@@ -1,6 +1,7 @@
 {
  "isbn13": "9791186783382",
  "isbn10": "1186783389",
+ "kcode": "K032939675",
  "itemId": 335561563,
  "title": "윈도우 바이블 (스프링)",
  "subTitle": "성경을 바라보는 나만의 창",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/33556/15/cover200/k032939675_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=335561563",
  "stockStatus": "",
- "toc": "",
+ "toc": "Chapter1 시작의 이야기, 족장들 이야기 _ 4\n\nChapter2 출애굽과 광야 이야기 _ 6\n\nChapter3 가나안 정복 이야기, 사사들 이야기 _ 10\n\nChapter4 하나의 왕국 이야기 _ 12\n\nChapter5 분열된 왕국 이야기 _ 16\n\nChapter6 포로 이야기, 포로 귀환 이야기, 기다림의 이야기 _ 20\n\nChapter7 4복음서 이야기 _ 24\n\nChapter8 예수님의 생애 이야기 _ 28\n\nChapter9 사도들과 초대교회 이야기 _ 30\n\nChapter10 마지막 때 이야기 _ 34",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:25",
+ "fetchedAt": "2026-12-02 19:53",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/33556/15/cover500/k032939675_1.jpg"
 }

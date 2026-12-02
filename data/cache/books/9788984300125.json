@@ -1,6 +1,7 @@
 {
  "isbn13": "9788984300125",
  "isbn10": "",
+ "kcode": "",
  "itemId": 407446693,
  "title": "성서 속 2인자들",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:13",
+ "fetchedAt": "2026-12-02 20:04",
  "sources": [
   "kakao"
  ],

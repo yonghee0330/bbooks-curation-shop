@@ -1,6 +1,7 @@
 {
  "isbn13": "9791156400875",
  "isbn10": "1156400872",
+ "kcode": "K842830346",
  "itemId": 307257686,
  "title": "위대한 전쟁",
  "subTitle": "",
@@ -19,12 +20,13 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=307257686",
  "stockStatus": "",
  "toc": "",
- "intro": "",
+ "intro": "찾고 또 찾는 그림성경 시리즈 3권. 믿음으로 싸워 승리한 위대한 전쟁 이야기. 애니메이션의 한 장면처럼 아름답고 풍성한 여섯 가지 성경 장면 속에 꼭꼭 숨은 120가지 숨은 그림을 찾는다. 양면 코팅된 종이로 만들어 썼다 지웠다 반복하며 놀 수 있다. 보드 마커펜으로 놀이하고, 휴지나 물티슈로 닦으면 지워진다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:29",
+ "fetchedAt": "2026-12-02 19:55",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/30725/76/cover500/k842830346_1.jpg"
 }

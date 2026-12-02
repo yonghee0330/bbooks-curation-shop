@@ -1,6 +1,7 @@
 {
  "isbn13": "9791161438788",
  "isbn10": "1161438785",
+ "kcode": "K652935722",
  "itemId": 325048848,
  "title": "예수의 생애",
  "subTitle": "운보 김기창 성화집",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/32504/88/cover200/k652935722_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=325048848",
  "stockStatus": "",
- "toc": "",
- "intro": "",
+ "toc": "서문 Preface\n\n소강석 목사 × 전 한교총 대표회장, 새에덴교회 담임\n\n추천사 Recommendation\n\n이영훈 목사 × 한교총 대표회장, 여의도순복음교회 담임\n\n장종현 목사 × 대한예수교장로회총회(백석) 총회장\n\n오정현 목사 × 사랑의교회 담임\n\n김의식 목사 × 대한예수교장로회총회(통합) 총회장, 치유하는교회 담임\n\n작가의 말 Artist’s Notes\n\n김기창\n\n탄생 Birth\n\n01／수태고지 The Annunciation\n\n02／아기 예수의 탄생 The Nativity of Christ\n\n03／동방 박사들의 경배 The Adoration of the Magit\n\n04／아기 예수 이집트로 피난 The Flight into Egypt\n\n05／헤롯 왕의 아이들 학살 The Massacre of the Innocents\n\n06／소년 예수, 학자들과 문답 The Boy Jesus Amazes the Scholars\n\n세례 Be Baptized\n\n07／요한에게 세례를 받으시다 Jesus’ Baptism by John\n\n08／사탄에게 시험받으시다 Satan Tempts Jesus\n\n09／제자들을 부르시다 Calling of the First Disciples\n\n10／산상설교 The Sermon on the Mount\n\n11 / 사마리아의 여인 The Samaritan Woman\n\n12／병자를 고치시다 Jesus Heals the Sick\n\n축복 Blessing\n\n13／오천 명을 먹이시다 The Feeding ot the Five Thousand\n\n14／물 위를 걸으시다 Walking on the Water\n\n15／착한 사마리아인 The Parable of the Good Samaritan\n\n16／탕자 돌아오다 Return of the Prodigal Son\n\n17／어린이들을 축복하시다 Jesus Blesses Little Children\n\n18／죄 없는 자가 먼저 돌로 쳐라 Let Him Who is Without Sin Cast the First Stone\n\n수난 The Scourging\n\n19／마리아, 예수의 발을 씻다 Mary Washing Jesus' Feet\n\n20／예루살렘 입성 Entry into Jerusalem\n\n21／최후의 만찬 The Last Supper\n\n22／겟세마네 동산의 기도 Jesus Praying in the Garden of Gethsemane\n\n23／재판받으시다 The Trial of Jesus\n\n24／수난당하시다 The Scourging of Jesus\n\n25／십자가를 지시고 Jesus Bearing the Cross Alone\n\n26／십자가에 못 박히시다 The Crucifixion of Jesus\n\n27／시신을 옮기는 제자들 The Body of Jesus was Moved by the Disciples\n\n부활 The Resurrection\n\n28／부활 The Resurrection of Jesus Christ\n\n29／막달라 마리아와 만나시다 Mary Magdalene Sees the Risen Jesus\n\n30／승천 The Ascension of Jesus\n\n운보 김기창 연보",
+ "intro": "한국을 대표하는 화가 운보 김기창 화백이 그린 예수의 일대기 30점과 소강석 목사의 쉽고도 입체적인 작품 해설을 담았다. 우리 산천을 배경으로 도포 자락을 휘날리며 갓을 쓰신 예수님의 그림, 당시 전쟁으로 고통받는 가운데 소외된 아이들과 여성의 모습을 닮은 예수의 어머니 마리아, 막달라 마리아, 베다니의 마리아와 같은 여성 제자들의 모습은, 우리만의 문화와 사유의 방식으로 복음을 폭넓게 이해하게 하는 동시에 예술적 토착화를 가능하게 했다. 하나님의 구원 역사를 독창적인 구성과 대담하고 힘 있는 필치로 섬세하게 표현한 운보의 작품이 한국교회와 성도들에게 복음의 기쁨을 다시 한번 일깨우는 계기가 될 것이다.",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:33",
+ "fetchedAt": "2026-12-02 19:57",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/32504/88/cover500/k652935722_1.jpg"
 }

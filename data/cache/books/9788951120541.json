@@ -1,6 +1,7 @@
 {
  "isbn13": "9788951120541",
  "isbn10": "8951120546",
+ "kcode": "",
  "itemId": 407446693,
  "title": "신앙의 순례",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:06",
+ "fetchedAt": "2026-12-02 20:02",
  "sources": [
   "kakao"
  ],

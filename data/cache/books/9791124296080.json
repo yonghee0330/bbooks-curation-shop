@@ -1,6 +1,7 @@
 {
  "isbn13": "9791124296080",
  "isbn10": "1124296085",
+ "kcode": "K452130901",
  "itemId": 397398498,
  "title": "하느님의 기쁨",
  "subTitle": "",
@@ -18,13 +19,14 @@
  "coverUrl": "https://image.aladin.co.kr/product/39739/84/cover200/k452130901_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=397398498",
  "stockStatus": "",
- "toc": "",
+ "toc": "축사 영국에서 온 인사 ___ 8\n\n해인글방에서 온 편지 ___ 10\n\n서문 메리 데이빗 토타 수녀 ___ 14\n\n제1부 기쁨에로의 초대 ___ 31\n\n제2부 기쁨으로의 여정 ___ 49\n\n추구함 Search ___ 50\n\n결심 Decision ___ 75\n\n성장 Growth ___ 99\n\n자유 Freedom ___ 129\n\n인내 Endurance ___ 160\n\n자비 Mercy ___ 186\n\n어둠 Darkness ___ 215\n\n빛 Light ___ 243\n\n제3부 기쁨에 내어 맡김 ___ 271\n\n기쁘게 받아들임 - 마지막 레슨 ___ 272\n\n선종 몇 주 전 인터뷰 녹음 ___ 328\n\n감사의 글 ___ 330\n\n에필로그 ___ 332\n\n역자 주 ___ 335",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:56",
+ "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "aladin-page"
  ],
  "cover500": "https://image.aladin.co.kr/product/39739/84/cover500/k452130901_1.jpg"
 }

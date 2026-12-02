@@ -1,6 +1,7 @@
 {
  "isbn13": "9788963579511",
  "isbn10": "",
+ "kcode": "",
  "itemId": 310607289,
  "title": "일본에서 싸운 한국전쟁의 날들",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 18:10",
+ "fetchedAt": "2026-12-02 20:03",
  "sources": [
   "aladin-product",
   "kakao"

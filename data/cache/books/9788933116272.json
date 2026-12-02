@@ -1,6 +1,7 @@
 {
  "isbn13": "9788933116272",
  "isbn10": "",
+ "kcode": "",
  "itemId": 404476846,
  "title": "무엇을 믿으며 살아가는가",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:56",
+ "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "aladin-product",
   "kakao"

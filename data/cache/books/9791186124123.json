@@ -1,6 +1,7 @@
 {
  "isbn13": "9791186124123",
  "isbn10": "1186124121",
+ "kcode": "",
  "itemId": 55209099,
  "title": "성경지도",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 17:55",
+ "fetchedAt": "2026-12-02 19:45",
  "sources": [
   "aladin-product",
   "kakao"

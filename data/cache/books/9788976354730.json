@@ -1,6 +1,7 @@
 {
  "isbn13": "9788976354730",
  "isbn10": "",
+ "kcode": "",
  "itemId": 408224650,
  "title": "성경 지리학·고고학",
  "subTitle": "",
@@ -21,7 +22,7 @@
  "toc": "",
  "intro": "",
  "publisherReview": "",
- "fetchedAt": "2026-12-02 16:45",
+ "fetchedAt": "2026-12-02 19:59",
  "sources": [
   "aladin-product",
   "kakao"
