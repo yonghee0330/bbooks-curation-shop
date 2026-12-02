@@ -18,13 +18,15 @@
  "coverUrl": "https://image.aladin.co.kr/product/33730/3/cover200/k342939546_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=337300335&partner=openAPI&start=api",
  "stockStatus": "",
- "toc": "",
+ "toc": "이 도서는 목차가 없습니다.",
  "intro": "신약성경에 나오는 헬라어 단어를 하루 하나씩 깊은 뜻을 살필 수 있다. 헬라어 단어를 제대로 알고 읽으니 신약성경 구절이 새롭게 다가온다. 헬라어 단어에 들어 있는 성경의 의도를 파악하며, 성경의 메시지를 묵상할 수 있다. 헬라어 단어 뜻을 생각하면 할수록 신약성경을 더 깊이 이해할 수 있다.\n\n※ 누드 제본 도서입니다.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 04:08",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/33730/3/cover500/k342939546_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/33730/3/cover500/k342939546_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

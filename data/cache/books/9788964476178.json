@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=256295616&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "제1부 ｜ 자이니치의 정체성을 찾아서\n\n제2부 ｜ 새로운 출항 - 사업의 세계로\n\n제3부 ｜ 자이니치로 걸어온 길에 대한 고찰 - 지역 사회의 당사자로써",
- "intro": "",
+ "intro": "『변화를 일궈온 이방인』 은 〈자이니치의 정체성을 찾아서〉, 〈새로운 출항- 사업의 세계로〉, 〈자이니치로 걸어온 길에 대한 고찰- 지역 사회의 당사자로서〉 등을 수록하고 있는 책이다.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 03:23",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/25629/56/cover500/8964476174_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/25629/56/cover500/8964476174_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

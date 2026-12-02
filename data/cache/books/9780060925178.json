@@ -19,11 +19,13 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=1060692&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "",
- "intro": "",
+ "intro": "During the most terrible years of World War II, when inhumanity and political insanity held most of the world in their grip and the Nazi domination of Europe seemed irrevocable and unchallenged, a miraculous event took place in a small Protestant town in southern France called Le Chambon. There, quietly, peacefully, and in full view of the Vichy government and a nearby division of the Nazi SS, Le Chambon's villagers and their clergy organized to save thousands of Jewish children and adults from certain death.",
  "publisherReview": "",
  "fetchedAt": "2026-10-05 12:27",
  "sources": [
-  "aladin-api"
+  "aladin-api",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/106/6/cover500/0060925175_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/106/6/cover500/0060925175_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

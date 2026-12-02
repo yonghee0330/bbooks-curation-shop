@@ -18,13 +18,15 @@
  "coverUrl": "https://image.aladin.co.kr/product/39636/2/cover200/k372130074_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=396360292&partner=openAPI&start=api",
  "stockStatus": "",
- "toc": "",
+ "toc": "이 도서는 목차가 없습니다.",
  "intro": "갑작스레 다리에 찾아온 아픔. 치료를 위해 불편한 깁스를 하게 된 어느 날, 작가는 좌절하는 대신 펜을 들었다. 붕대 선을 따라 상상의 구름을 그리고, 곁을 지키는 고양이와 눈을 맞추는 시간. 다리는 묶여있어도 마음만은 자유롭다. 소소한 일상 속에서 길어올린 유쾌하고 다정한 긍정, 묵묵히 오늘을 살아내는 우리 모두를 위한 따뜻한 위로를 전하는 책이다.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 04:45",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/39636/2/cover500/k372130074_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/39636/2/cover500/k372130074_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

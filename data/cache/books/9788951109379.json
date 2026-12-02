@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=942924&partner=openAPI&start=api",
  "stockStatus": "품절",
  "toc": "서문\n\n-하나님에 관한 교의-\n\n제7장 하나님의 은혜의 선택\n\n제8장 하나님의 계명\n\n찾아보기\n\n1. 성서 구절\n\n2. 인명과 고유명사\n\n3. 개념",
- "intro": "",
+ "intro": "20세기의 위대한 신학자 칼 바르트의 『교회교의학』 제2권, 제2부. 총13권으로 된 <교회교의학> 중 제4권에 해당한다. <교회교의학>은 기독교 역사의 최고의 명저로, 신학이 신학자들이나 철학자들의 논쟁거리에서 벗어나 교회를 위해 적용될 수 있도록 인도하여, 신학의 방향을 바꿔버린 불후의 고전이다. 제2권에서는 '하나님에 관한 교의'에 대해 다루고 있다. 양장본.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 02:06",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/94/29/cover500/8951109372_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/94/29/cover500/8951109372_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

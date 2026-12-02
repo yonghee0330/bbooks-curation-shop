@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="../../assets/app.css?v=12022006">
+<link rel="stylesheet" href="../../assets/app.css?v=12030133">
 </head>
 <body data-page="">
 <header class="top">
@@ -63,10 +63,10 @@
 <section class="wrap block narrow">
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="intro">책소개</button>
-    
+    <button class="tab" data-tab="toc">목차 <small>1</small></button>
   </div>
   <div class="tab-panel prose" data-panel="intro"><p>이주현 작가의 어른을 위한 동화. 사랑하는 엄마를 갑작스럽게 잃고 마음에 찾아온 캄캄한 밤과, 그 너머 화해와 용기를 그려 보이는 자전적 그림책. 섬세하고 아름다운 그림, 애틋하고도 꿈결 같은 이야기에 담긴 엄마의 엄마 이야기. 사랑하는 가족의 빈자리를 느끼는 이들, 엄마를 미워하며 사랑하는 모든 딸들, 엄마를 부르고 엄마라 불리는 모든 이들에게, 이 책은 작가의 고유한 목소리로 위로와 회복의 메시지를 건넨다.</p></div>
-  
+  <div class="tab-panel" data-panel="toc" hidden><ol class="toc"><li>이 책은 목차가 없습니다.</li></ol></div>
 </section>
 
 <section class="wrap block"><div class="sec-head"><h2>같은 호에서 함께 추천된 책</h2></div><div class="mates"><a class="mate" href="../../b/9791197606328/"><img class="cover xs" src="https://image.aladin.co.kr/product/28852/98/cover200/k482836702_1.jpg" alt="깨달음은 더디 온다 표지" loading="lazy" referrerpolicy="no-referrer"><span>깨달음은 더디 온다</span></a><a class="mate" href="../../b/9788942104789/"><img class="cover xs" src="https://image.aladin.co.kr/product/28714/95/cover200/8942104789_1.jpg" alt="모두를 위한 기독교 교양 표지" loading="lazy" referrerpolicy="no-referrer"><span>모두를 위한 기독교 교양</span></a><a class="mate" href="../../b/9791189576912/"><img class="cover xs" src="https://image.aladin.co.kr/product/28855/77/cover200/k732836707_1.jpg" alt="모두의 입양 표지" loading="lazy" referrerpolicy="no-referrer"><span>모두의 입양</span></a><a class="mate" href="../../b/9788958743651/"><img class="cover xs" src="https://image.aladin.co.kr/product/28738/68/cover200/8958743654_1.jpg" alt="천사를 말하다 표지" loading="lazy" referrerpolicy="no-referrer"><span>천사를 말하다</span></a><a class="mate" href="../../b/9788953141346/"><img class="cover xs" src="https://image.aladin.co.kr/product/28723/70/cover200/8953141346_2.jpg" alt="나는 나의 것이 아니다 표지" loading="lazy" referrerpolicy="no-referrer"><span>나는 나의 것이 아니다</span></a><a class="mate" href="../../b/9788977824621/"><img class="cover xs" src="https://image.aladin.co.kr/product/28777/46/cover200/8977824621_1.jpg" alt="그럼에도 눈부신 계절 표지" loading="lazy" referrerpolicy="no-referrer"><span>그럼에도 눈부신 계절</span></a><a class="mate" href="../../b/9788984816107/"><img class="cover xs" src="https://image.aladin.co.kr/product/28690/52/cover200/8984816108_1.jpg" alt="죽음 부활 영원한 생명 바로 알기 표지" loading="lazy" referrerpolicy="no-referrer"><span>죽음 부활 영원한 생명 바로 알기</span></a><a class="mate" href="../../b/9788964477496/"><img class="cover xs" src="https://image.aladin.co.kr/product/28680/13/cover200/8964477499_1.jpg" alt="촛불과 함께한 모든 날이 행복했습니다 표지" loading="lazy" referrerpolicy="no-referrer"><span>촛불과 함께한 모든 날이 행복했습니다</span></a><a class="mate" href="../../b/9788970715766/"><img class="cover xs" src="https://image.aladin.co.kr/product/28784/2/cover200/8970715762_1.jpg" alt="누가복음의 평화영성과 그 실천 표지" loading="lazy" referrerpolicy="no-referrer"><span>누가복음의 평화영성과 그 실천</span></a><a class="mate" href="../../b/9791160407655/"><img class="cover xs" src="https://image.aladin.co.kr/product/28732/29/cover200/k442836675_1.jpg" alt="봄이다, 살아보자 표지" loading="lazy" referrerpolicy="no-referrer"><span>봄이다, 살아보자</span></a></div></section>
@@ -83,8 +83,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.SHOP={"apiUrl": "https://script.google.com/macros/s/AKfycbwyHVy2S23qiBFGlF8Th7OERR1EKP8yoXBLdd2H4gpKb2KqiFQBCE0_WfM2y3hBv32BYQ/exec", "pricing": {"discountRate": 0.1, "_discountNote": "도서정가제: 정가의 10% 이내 할인. 0이면 정가 판매.", "shipping": 3000, "freeShippingOver": 30000}, "pickup": "비북스 매장 픽업 (입고 후 문자 안내)", "eta": "주문 확인 후 보통 2–4일 안에 입고됩니다 (도매처 재고 기준).", "root": "../../", "idx": "", "brand": "C.books", "providers": ["kakao", "google"], "reviewTags": ["새신자", "청년", "소그룹 교재", "목회자", "신학생", "부모", "위로가 필요한 분", "사회와 신앙", "깊이 읽기", "함께 읽기"], "supabase": {"url": "https://lswckxtmigcrlfbmmdns.supabase.co", "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxzd2NreHRtaWdjcmxmYm1tZG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwMTgxMzYsImV4cCI6MjEwNjU5NDEzNn0.VcF-zUCzXyxSINGddwK-bcr9GXJvUG7jyvaCN5W3Lz0"}};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="../../assets/member.js?v=12022006"></script>
-<script src="../../assets/reviews.js?v=12022006"></script>
-<script src="../../assets/app.js?v=12022006"></script>
+<script src="../../assets/member.js?v=12030133"></script>
+<script src="../../assets/reviews.js?v=12030133"></script>
+<script src="../../assets/app.js?v=12030133"></script>
 </body>
 </html>

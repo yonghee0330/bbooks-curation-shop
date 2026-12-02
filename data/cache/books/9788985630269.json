@@ -19,13 +19,15 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=258582564",
  "stockStatus": "",
  "toc": "서언\n\n기고문\n\n조선 그리스도인 회보부록\n\n신학월보\n\n기독신보\n\n신학세계\n\n종교변증설\n\n한시 축사\n\n탁사 최병헌 인물평",
- "intro": "",
+ "intro": "『서양의 하늘이 곧 동양의 하늘이다』 는 〈기고문〉, 〈조선 그리스도인 회보〉, 〈신학월보〉, 〈기독신보〉, 〈신학세계〉, 〈종교변증설〉 등을 수록하고 있는 책이다.",
  "publisherReview": "",
  "fetchedAt": "2026-12-02 18:02",
  "sources": [
   "aladin-product",
   "kakao",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/25858/25/cover500/8985630261_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/25858/25/cover500/8985630261_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

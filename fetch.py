@@ -34,6 +34,7 @@ RAW = os.path.join(ROOT, 'data', 'cache', 'raw')
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129 Safari/537.36'
 REFRESH = '--refresh' in sys.argv
 REPARSE = '--reparse' in sys.argv  # 네트워크 없이 raw 캐시로 소개·목차만 다시 파싱
+FILL = '--fill' in sys.argv  # 이미 받은 책 중 소개·목차가 빈 책만 다음 책 페이지로 보충
 
 
 def kakao_key():
@@ -204,6 +205,69 @@ def aladin_contents(isbn10, item_id, isbn13):
     return parse_contents(raw)
 
 
+def daum_contents(isbn13):
+    """알라딘에 소개·목차가 없을 때 보충: 카카오 책 검색 → 다음 책 페이지(자료 출처는 대부분 인터넷 교보문고).
+    → {'책소개': …, '목차': …, '출판사서평': …, '_from': '인터넷 교보문고'}. 원본 html은 data/cache/raw/daum-<ISBN>.html"""
+    if not re.fullmatch(r'\d{13}', isbn13 or ''):
+        return {}
+    rp = os.path.join(RAW, f'daum-{isbn13}.html')
+    if os.path.exists(rp) and not REFRESH:
+        raw = open(rp, encoding='utf-8').read()
+    else:
+        txt = get('https://dapi.kakao.com/v3/search/book?' + urllib.parse.urlencode({'query': isbn13, 'target': 'isbn', 'size': 1}),
+                  host_gap=0.3, headers={'Authorization': f'KakaoAK {KEY}'})
+        try:
+            url = ((json.loads(txt).get('documents') or [{}])[0]).get('url') or ''
+        except ValueError:
+            url = ''
+        raw = get(url, host_gap=2.0) if url.startswith('https://search.daum.net/') else ''
+        if raw:
+            open(rp, 'w', encoding='utf-8').write(raw)
+    raw = re.sub(r'(?is)<(script|style).*?</\1>', '', raw or '')
+    raw = re.sub(r'(?is)<span class="ellipsis">.*?</span>', '', raw)
+    blocks = {}
+    for part in re.split(r'<h3 class="tit">', raw)[1:]:
+        title = clean_html(part.split('</h3>', 1)[0])
+        if title not in ('책소개', '목차', '출판사서평'):
+            continue
+        part = re.split(r'<div[^>]*class="info_section', part, 1)[0]
+        bm = re.search(r'(?is)<p class="desc">(.*?)</p>', part)
+        body = clean_html(bm.group(1)) if bm else ''
+        if body and title not in blocks:
+            blocks[title] = body
+        src = re.search(r'출처\s*:(?:&nbsp;|\s)*<span class="f_nb">([^<]+)', part)
+        if src and body:
+            blocks['_from'] = src.group(1).strip()
+    return blocks
+
+
+GENERIC_INTRO = re.compile(r'교양서이다|종교서적|전문서적|이론서입니다|정부간행물|에 관한 도서|다룬 도서|신앙생활을 돌아보고')
+
+
+def generic_intro(text, title):
+    """교보문고가 자동으로 붙인 듯한 틀 문장('▶ ○○에 관한 내용을 담은 전문서적입니다' 등)이나 제목만 있는 소개는 쓰지 않는다"""
+    t = (text or '').strip()
+    return norm(t) == norm(title) or (len(t) < 160 and (t.startswith('▶') or bool(GENERIC_INTRO.search(t))))
+
+
+def fill_missing(rec):
+    """소개 또는 목차가 빈 책을 다음 책 페이지(교보문고 자료)로 보충. 바뀌면 True"""
+    if rec.get('intro') and rec.get('toc'):
+        return False
+    blocks = daum_contents(rec.get('isbn13'))
+    if generic_intro(blocks.get('책소개'), rec.get('title', '')):
+        blocks.pop('책소개', None)
+    changed = False
+    for key, field in (('책소개', 'intro'), ('목차', 'toc'), ('출판사서평', 'publisherReview')):
+        if blocks.get(key) and not rec.get(field):
+            rec[field] = blocks[key]
+            changed = True
+    if changed and 'daum' not in rec['sources']:
+        rec['sources'].append('daum')
+        rec['contentsFrom'] = blocks.get('_from', '')
+    return changed
+
+
 STOCK = {'https://schema.org/OutOfStock': '품절', 'https://schema.org/Discontinued': '절판', 'https://schema.org/SoldOut': '품절'}
 
 
@@ -289,6 +353,12 @@ def fetch_book(book):
         rec.pop('extra', None)
         json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         return isbn
+    if os.path.exists(path) and FILL and not REFRESH:
+        rec = json.load(open(path, encoding='utf-8'))
+        if fill_missing(rec):
+            json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print(f"   + 보충 {isbn} {rec['title'][:30]}  (목차 {'O' if rec['toc'] else '-'} · 소개 {'O' if rec['intro'] else '-'})")
+        return isbn
     if os.path.exists(path) and not REFRESH:
         return isbn
     rec = aladin_page(isbn)
@@ -307,6 +377,7 @@ def fetch_book(book):
                 rec['toc'] = v
             elif '출판사' in k and not rec['publisherReview']:
                 rec['publisherReview'] = v
+    fill_missing(rec)  # 알라딘에 소개·목차가 없으면 다음 책 페이지(교보문고 자료)로
     rec['cover500'] = (rec['coverUrl'] or '').replace('/cover200/', '/cover500/').replace('/coversum/', '/cover500/')
     json.dump(rec, open(path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     return rec['isbn13']

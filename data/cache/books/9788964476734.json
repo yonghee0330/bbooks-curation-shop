@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=276673404&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "추천의 글 / 지선\n\n축하의 글 / 박상증\n\n사진으로 보는 해외 민주화운동\n\n머리말\n\n머리글: 해외 민주화운동사의 연구를 위하여\n\n1장 | 반독재 저항운동과 국내외 기독자들의 연대\n\n2장 | <기독민주동지회>와 해외 운동의 연대\n\n3장 | 해외 운동의 갈등과 동지회의 정책 노선\n\n'\n\n4장 | 독일에서 전개된 민주화운동\n\n- 민주사회건설협의회를 중심으로\n\n부록",
- "intro": "",
+ "intro": "독립운동 시기와 마찬가지로 민주화운동도 해외 운동의 지원과 협력 없이 국내 운동만으로 성공하거나 지탱하기 어려웠다. 이 기록이 1970년대 유식독재 시절 해외에서 전개된 민주화운동의 역사와 흐름을 이해하는 디딤돌이 되고, 해외 민주화 통일운동에도 참고 자료와 자극이 될 수 있기를 기대한다.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 03:30",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/27667/34/cover500/8964476735_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/27667/34/cover500/8964476735_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

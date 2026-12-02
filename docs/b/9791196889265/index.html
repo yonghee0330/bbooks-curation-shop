@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,650;1,9..144,400&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
-<link rel="stylesheet" href="../../assets/app.css?v=12022006">
+<link rel="stylesheet" href="../../assets/app.css?v=12030133">
 </head>
 <body data-page="">
 <header class="top">
@@ -63,10 +63,10 @@
 <section class="wrap block narrow">
   <div class="tabs" role="tablist">
     <button class="tab on" data-tab="intro">책소개</button>
-    
+    <button class="tab" data-tab="toc">목차 <small>1</small></button>
   </div>
   <div class="tab-panel prose" data-panel="intro"><p>성서 속 시편의 세계를 형상화한 컬러링북이다. 시편에 그려진 장엄한 태양과 깊은 바다 속 보화, 무성한 푸른 초장과 눈송이의 독특한 구조까지, 아름다운 이미지가 이 책에 담겨 있다. 각 디자인에 영감을 준 시편의 한 구절을 마음에 담고 아름다운 패턴에 색을 입히며 여러분 속에 잠든 창조성을 깨우고 자유를 마음껏 누려 보자. 묵상과 컬러링이 함께 깊어지고 즐거워지는 경험을 하게 될 것이다.</p></div>
-  
+  <div class="tab-panel" data-panel="toc" hidden><ol class="toc"><li>이 도서는 목차가 없습니다.</li></ol></div>
 </section>
 
 <section class="wrap block"><div class="sec-head"><h2>같은 호에서 함께 추천된 책</h2></div><div class="mates"><a class="mate" href="../../b/9788936503819/"><img class="cover xs" src="https://image.aladin.co.kr/product/29584/13/cover200/8936503812_1.jpg" alt="왜 나는 예수를 닮아가는가 표지" loading="lazy" referrerpolicy="no-referrer"><span>왜 나는 예수를 닮아가는가</span></a><a class="mate" href="../../b/9788964374092/"><img class="cover xs" src="https://image.aladin.co.kr/product/29501/69/cover200/8964374096_1.jpg" alt="치유라는 이름의 폭력 표지" loading="lazy" referrerpolicy="no-referrer"><span>치유라는 이름의 폭력</span></a><a class="mate" href="../../b/9791189576141/"><img class="cover xs" src="https://image.aladin.co.kr/product/17976/22/cover200/k852534437_1.jpg" alt="대한민국에서 직장인이 꼭 알아야 할 노동법 100 표지" loading="lazy" referrerpolicy="no-referrer"><span>대한민국에서 직장인이 꼭 알아야 할 노동법 100</span></a><a class="mate" href="../../b/9791185359434/"><img class="cover xs" src="https://image.aladin.co.kr/product/29246/65/cover200/k992837398_1.jpg" alt="산 너머 안골에는 누가 살길래 표지" loading="lazy" referrerpolicy="no-referrer"><span>산 너머 안골에는 누가 살길래</span></a><a class="mate" href="../../b/9791190376471/"><img class="cover xs" src="https://image.aladin.co.kr/product/29543/6/cover200/k552837051_1.jpg" alt="프린스턴 채플 설교 노트 표지" loading="lazy" referrerpolicy="no-referrer"><span>프린스턴 채플 설교 노트</span></a><a class="mate" href="../../b/9791191239126/"><img class="cover xs" src="https://image.aladin.co.kr/product/29548/10/cover200/k912837152_1.jpg" alt="스탠리 하우어워스와의 대화 표지" loading="lazy" referrerpolicy="no-referrer"><span>스탠리 하우어워스와의 대화</span></a><a class="mate" href="../../b/9788974355975/"><img class="cover xs" src="https://image.aladin.co.kr/product/29529/15/cover200/8974355973_1.jpg" alt="교회 공동체의 믿음 표지" loading="lazy" referrerpolicy="no-referrer"><span>교회 공동체의 믿음</span></a><a class="mate" href="../../b/9788932819143/"><img class="cover xs" src="https://image.aladin.co.kr/product/28982/51/cover200/8932819149_1.jpg" alt="예배, 공동체, 삼위일체 하나님 표지" loading="lazy" referrerpolicy="no-referrer"><span>예배, 공동체, 삼위일체 하나님</span></a><a class="mate" href="../../b/9788953142299/"><img class="cover xs" src="https://image.aladin.co.kr/product/29536/9/cover200/8953142296_1.jpg" alt="온전한 연결 표지" loading="lazy" referrerpolicy="no-referrer"><span>온전한 연결</span></a><a class="mate" href="../../b/9791198254566/"><img class="cover xs" src="https://image.aladin.co.kr/product/31699/95/cover200/k952833680_2.jpg" alt="예배 사색 표지" loading="lazy" referrerpolicy="no-referrer"><span>예배 사색</span></a></div></section>
@@ -83,8 +83,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>window.SHOP={"apiUrl": "https://script.google.com/macros/s/AKfycbwyHVy2S23qiBFGlF8Th7OERR1EKP8yoXBLdd2H4gpKb2KqiFQBCE0_WfM2y3hBv32BYQ/exec", "pricing": {"discountRate": 0.1, "_discountNote": "도서정가제: 정가의 10% 이내 할인. 0이면 정가 판매.", "shipping": 3000, "freeShippingOver": 30000}, "pickup": "비북스 매장 픽업 (입고 후 문자 안내)", "eta": "주문 확인 후 보통 2–4일 안에 입고됩니다 (도매처 재고 기준).", "root": "../../", "idx": "", "brand": "C.books", "providers": ["kakao", "google"], "reviewTags": ["새신자", "청년", "소그룹 교재", "목회자", "신학생", "부모", "위로가 필요한 분", "사회와 신앙", "깊이 읽기", "함께 읽기"], "supabase": {"url": "https://lswckxtmigcrlfbmmdns.supabase.co", "anonKey": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxzd2NreHRtaWdjcmxmYm1tZG5zIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTEwMTgxMzYsImV4cCI6MjEwNjU5NDEzNn0.VcF-zUCzXyxSINGddwK-bcr9GXJvUG7jyvaCN5W3Lz0"}};</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="../../assets/member.js?v=12022006"></script>
-<script src="../../assets/reviews.js?v=12022006"></script>
-<script src="../../assets/app.js?v=12022006"></script>
+<script src="../../assets/member.js?v=12030133"></script>
+<script src="../../assets/reviews.js?v=12030133"></script>
+<script src="../../assets/app.js?v=12030133"></script>
 </body>
 </html>

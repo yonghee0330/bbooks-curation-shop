@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=92096&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": ".제1장 체포, 뷔르스토나라는 여인 ... 9\n.제2장 최초의 심리 ... 40\n.제3장 텅 빈 법정에서, 학생, 사무실 ... 56\n...\n.미완의 단장 ... 236\n.작가와 작품 해설 ... 258\n.작가 연보 ... 260",
- "intro": "",
+ "intro": "프란츠 카프카의 <심판>. 아파트에서 눈을 뜬 K는 구속영장도 없이 체포되는데 끝내 이유를 설명하지도 않은 채 법원은 그를 자살시키고 만다. 이에 대한 K의 반문이 구조를 이루고 있는 작품.",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 02:09",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/9/20/cover500/9788973812127.gif"
+ "cover500": "https://image.aladin.co.kr/product/9/20/cover500/9788973812127.gif",
+ "contentsFrom": "인터넷 교보문고"
 }

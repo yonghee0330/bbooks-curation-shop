@@ -19,11 +19,13 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=11875662&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "",
- "intro": "",
+ "intro": "Following a baseball game that nearly became a religious war, two Jewish boys become friends. Danny comes from the strict Hasidic sect that keeps him bound in centuries of orthodoxy. Reuven is brought up by a father patently aware of the twentieth century. Everything tries to destroy their friendship, but they use honesty with each other as a shield and it proves an impenetrable protection.",
  "publisherReview": "",
  "fetchedAt": "2026-10-05 12:28",
  "sources": [
-  "aladin-api"
+  "aladin-api",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/1187/56/cover500/0141040777_2.jpg"
+ "cover500": "https://image.aladin.co.kr/product/1187/56/cover500/0141040777_2.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

@@ -19,14 +19,16 @@
  "coverUrl": "https://image.aladin.co.kr/product/17297/53/cover200/k322534190_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=172975362",
  "stockStatus": "",
- "toc": "",
+ "toc": "이 책은 목차가 없습니다.",
  "intro": "마태복음 28장 1,068절의 모든 구절마다 한 컷씩 적절한 일러스트 그림을 그려 만화 같은 구성으로 정리했다. 원문에서 직접 번역한 [아가페 쉬운성경] 마태복음의 전문을 담았으며, 마태복음 속 예수님의 사역을 한눈에 볼 수 있는 지도를 넣었다. 또한 마태복음 살펴보기, 마태복음 Tip, 단어설명 등 다양한 성경 지식을 제공한다.",
  "publisherReview": "",
  "fetchedAt": "2026-12-02 19:51",
  "sources": [
   "aladin-product",
   "kakao",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/17297/53/cover500/k322534190_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/17297/53/cover500/k322534190_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

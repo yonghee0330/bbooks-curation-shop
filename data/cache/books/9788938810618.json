@@ -18,12 +18,14 @@
  "coverUrl": "https://image.aladin.co.kr/img/noimg_b.gif",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=563176&partner=openAPI&start=api",
  "stockStatus": "절판",
- "toc": "",
+ "toc": "서문 ... 14\n나의 서약 ... 18\n\n나는 왜 이 세상에 존재하는가?\n\n첫번째 목적:우리는 하나님의 기쁨을 위해 계획되었다\n\n두번째 목적:우리는 하나님의 가족으로 태어났다\n\n세번째 목적:우리는 그리스도를 닮도록 창조되었다\n\n네번째 목적:우리는 하나님을 섬기기 위해 지금의 모습으로 지음받았다\n\n다섯번째 목적:우리는 사명을 위해 지음받았다",
  "intro": "",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 02:22",
  "sources": [
-  "aladin-api"
+  "aladin-api",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/img/noimg_b.gif"
+ "cover500": "https://image.aladin.co.kr/img/noimg_b.gif",
+ "contentsFrom": "인터넷 교보문고"
 }

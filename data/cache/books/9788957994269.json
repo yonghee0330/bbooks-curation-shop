@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=189808440&partner=openAPI&start=api",
  "stockStatus": "품절",
  "toc": "마크 갤리(Mark Galli)의 추천사\n\n01 폐허 속에서 웅크리다\n\n02 페덱스 트레일러 안에서 창세기 1장\n\n말씀이 다시 살아나다\n\n03 하나님, 도대체 어디에 계십니까?\n\n04 유전 지대에 있는 무덤에 손도끼를 묻다\n\n05 옛 죄를 사랑하지 않으려는 싸움\n\n06 연약함 그 영광스러운 자유\n\n07 사랑이 우리로 회개하게 할 때\n\n08 상한 사람들의 공동체\n\n09 우리는 흉터의 청지기",
- "intro": "",
+ "intro": "신학교 교수 목사에서 트럭운전사가 되기까지 [어느 방탕한 사역자의 노트].",
  "publisherReview": "",
  "fetchedAt": "2026-10-04 23:59",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/18980/84/cover500/8957994262_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/18980/84/cover500/8957994262_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

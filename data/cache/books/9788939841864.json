@@ -19,12 +19,14 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=117609945&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "한국어판\n\n서문\n\n저자 서문\n\n프롤로그\n\n제1장 시편 개관\n\n제2장 시편의 역세상\n\n제3장 이스라엘의 위험한 상상\n\n제4장 찬양, 저항과 자기 포기\n\n제5장 승리의 대관식\n\n.\n\n.\n\n중략\n\n.\n\n.\n\n제13장 지혜의 저장소\n\n제14장 유통기간이 지난 명품가방\n\n제15장 기억 공유하기\n\n제16장 감사의 시\n\n역자 후기\n\n참고문헌",
- "intro": "",
+ "intro": "『시편적 인간』은 월터 브루그만의 시편 다시 읽기 책입니다.",
  "publisherReview": "",
  "fetchedAt": "2026-10-05 05:56",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/11760/99/cover500/8939841867_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/11760/99/cover500/8939841867_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

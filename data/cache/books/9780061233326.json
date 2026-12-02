@@ -19,11 +19,13 @@
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=1366173&partner=openAPI&start=api",
  "stockStatus": "",
  "toc": "",
- "intro": "",
+ "intro": "Pilgrim at Tinker Creek is the story of a dramatic year in Virginia's Blue Ridge valley. Annie Dillard sets out to see what she can see. What she sees are astonishing incidents of \"mystery, death, beauty, violence.\"",
  "publisherReview": "",
  "fetchedAt": "2026-10-05 12:27",
  "sources": [
-  "aladin-api"
+  "aladin-api",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/136/61/cover500/0061233323_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/136/61/cover500/0061233323_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

@@ -19,14 +19,16 @@
  "coverUrl": "https://image.aladin.co.kr/product/34898/51/cover200/k872933258_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=348985181",
  "stockStatus": "",
- "toc": "",
+ "toc": "이 도서는 목차가 없습니다.",
  "intro": "마을에서 인정받고 멋져 보이기 위해 다른 웸믹처럼 되려고 애를 쓰는 펀치넬로. ‘앞서가’ 씨가 처음 만들어 널리 퍼뜨린 ‘초록색 코’를 본 뒤, 얼마 안 있어 결국 자기 코를 초록색으로 칠하게 된다. 주변에서 다들 초록색 코를 가진 웸믹은 세련되고 멋지다고 떠들어 댔으니까.\n\n그 말을 듣고 나서 어느덧 자기 코가 너무 평범하고 창백해 보인다고 생각한 펀치넬로는 친구들과 함께 ‘코 꾸미기 가게’로 달려갔다. 드디어 다른 웸믹들처럼 초록색 코를 갖게 된 펀치넬로와 친구들은 과연 어떻게 되었을까? 좀 더 자신감을 얻고, 더 멋지고 세련된 특별한 웸믹으로 살아가게 되었을까?",
  "publisherReview": "",
  "fetchedAt": "2026-12-02 19:59",
  "sources": [
   "aladin-product",
   "kakao",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/34898/51/cover500/k872933258_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/34898/51/cover500/k872933258_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }

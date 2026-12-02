@@ -18,13 +18,15 @@
  "coverUrl": "https://image.aladin.co.kr/product/3/46/cover200/9788972973782.gif",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=34679&partner=openAPI&start=api",
  "stockStatus": "절판",
- "toc": "",
+ "toc": "001. 남성적 삶의 순환에서 여성이 차지하는 위치\n002. 인간 관계를 보는 두 관점\n003. 자아와 도덕의 개념\n004. 위기와 전환\n005. 여성의 권리와 판단\n006. 도덕적 성숙의 비전",
  "intro": "",
  "publisherReview": "",
  "fetchedAt": "2026-10-05 11:54",
  "sources": [
   "aladin-api",
-  "aladin-page"
+  "aladin-page",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/3/46/cover500/9788972973782.gif"
+ "cover500": "https://image.aladin.co.kr/product/3/46/cover500/9788972973782.gif",
+ "contentsFrom": "인터넷 교보문고"
 }

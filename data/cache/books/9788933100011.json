@@ -19,13 +19,15 @@
  "coverUrl": "https://image.aladin.co.kr/product/13/39/cover200/8933100016_1.jpg",
  "link": "https://www.aladin.co.kr/shop/wproduct.aspx?ItemId=133986",
  "stockStatus": "품절",
- "toc": "",
+ "toc": "001. 기원\n002. 복음과 약속\n003. 결단\n004. 예루살렘으로 가는 길에서\n005. 마지막 날들\n006. 부활과 변모\n007. 시간과 영원",
  "intro": "",
  "publisherReview": "",
  "fetchedAt": "2026-12-02 19:46",
  "sources": [
   "aladin-product",
-  "kakao"
+  "kakao",
+  "daum"
  ],
- "cover500": "https://image.aladin.co.kr/product/13/39/cover500/8933100016_1.jpg"
+ "cover500": "https://image.aladin.co.kr/product/13/39/cover500/8933100016_1.jpg",
+ "contentsFrom": "인터넷 교보문고"
 }
